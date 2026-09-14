@@ -1,5 +1,6 @@
 import { callConnector, normalizeItem, ConnectorError } from "./connector";
 import { readJson, requiredString, success } from "./api";
+import { generateRemix } from "./remix";
 
 export async function mutate(request: Request, action: "updatePost" | "approvePost" | "rejectPost" | "remixPost") {
   const body = await readJson(request);
@@ -12,7 +13,7 @@ export async function mutate(request: Request, action: "updatePost" | "approvePo
     const source = normalizeItem(await callConnector("file", { params: { id: fileId, fileId } }));
     if (!source?.finalPost) throw new ConnectorError("The canonical Drive post could not be loaded for remixing.", 502, "MALFORMED_RESPONSE");
     outgoing.instructions = outgoing.remixInstruction = outgoing.instruction = instructions;
-    outgoing.content = outgoing.finalPost = source.finalPost;
+    outgoing.content = outgoing.finalPost = await generateRemix(source.finalPost, instructions);
   }
   if (action === "rejectPost" && typeof body.reason === "string") outgoing.reason = body.reason.trim().slice(0, 4000);
   await callConnector(action, { method: "POST", body: outgoing, retry: false });
