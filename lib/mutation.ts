@@ -7,7 +7,13 @@ export async function mutate(request: Request, action: "updatePost" | "approvePo
   const expectedUpdatedAt = requiredString(body, "expectedUpdatedAt", 256);
   const outgoing: Record<string, unknown> = { fileId, id: fileId, expectedUpdatedAt };
   if (action === "updatePost") outgoing.finalPost = outgoing.body = outgoing.content = requiredString(body, "finalPost");
-  if (action === "remixPost") outgoing.instructions = outgoing.remixInstruction = requiredString(body, "instructions", 4000);
+  if (action === "remixPost") {
+    const instructions = requiredString(body, "instructions", 4000);
+    const source = normalizeItem(await callConnector("file", { params: { id: fileId, fileId } }));
+    if (!source?.finalPost) throw new ConnectorError("The canonical Drive post could not be loaded for remixing.", 502, "MALFORMED_RESPONSE");
+    outgoing.instructions = outgoing.remixInstruction = outgoing.instruction = instructions;
+    outgoing.content = outgoing.finalPost = source.finalPost;
+  }
   if (action === "rejectPost" && typeof body.reason === "string") outgoing.reason = body.reason.trim().slice(0, 4000);
   await callConnector(action, { method: "POST", body: outgoing, retry: false });
   const canonical = normalizeItem(await callConnector("file", { params: { id: fileId, fileId } }));
