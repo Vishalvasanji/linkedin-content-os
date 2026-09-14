@@ -37,8 +37,6 @@ createServer(async (request, response) => {
   if (body.expectedUpdatedAt !== item.updatedAt) return reply(response, 200, { success: false, error: "Conflict: expectedUpdatedAt does not match" });
   const updatedAt = new Date(new Date(item.updatedAt).getTime() + 1000).toISOString();
   if (action === "updatePost") item = { ...item, finalPost: body.finalPost, status: "Ready for Review", updatedAt };
-  if (action === "remixPost" && !body.content) return reply(response, 200, { success: false, error: "Missing required field: content" });
-  if (action === "remixPost") item = { ...item, finalPost: `Capital stacks do not fail all at once.\n\nThey fail at the first unresolved constraint. Land structure, tax-credit equity, and environmental readiness each demand a different answer.\n\nThe operator's job is to name that constraint early, assign real risk capacity to it, and stop calling an unresolved project financeable.\n\nRemix direction: ${body.instructions}`, status: "Ready for Review", updatedAt };
   if (action === "rejectPost") item = { ...item, status: "Rejected", updatedAt };
   if (action === "approvePost") item = { ...item, status: "Approved", updatedAt };
   return reply(response, 200, { success: true, data: item });

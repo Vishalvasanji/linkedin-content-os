@@ -7,7 +7,7 @@ import { STATUSES } from "@/lib/types";
 import { getPublishingWeek, WORKFLOW } from "@/lib/week";
 
 type View = "week" | "approved" | "library" | "settings";
-type Modal = { type: "edit" | "remix" | "reject"; item: ContentItem } | null;
+type Modal = { type: "edit" | "reject"; item: ContentItem } | null;
 
 const NAV: Array<{ view: View; href: string; label: string }> = [
   { view: "week", href: "/", label: "This Week" },
@@ -99,7 +99,7 @@ export function ContentOS({ view }: { view: View }) {
         {notice && <div className="alert success" role="status">{notice}</div>}
         {loading ? <Loading /> : (
           <>
-            {view === "week" && <WeekView items={items} week={publishingWeek} onEdit={(item) => setModal({ type: "edit", item })} onRemix={(item) => setModal({ type: "remix", item })} onReject={(item) => setModal({ type: "reject", item })} onApprove={(item) => void act(item, "approve")} busyId={busyId} />}
+            {view === "week" && <WeekView items={items} week={publishingWeek} onEdit={(item) => setModal({ type: "edit", item })} onReject={(item) => setModal({ type: "reject", item })} onApprove={(item) => void act(item, "approve")} busyId={busyId} />}
             {view === "approved" && <ApprovedView items={items.filter((item) => item.status === "Approved")} />}
             {view === "library" && <LibraryView items={items} />}
             {view === "settings" && <SettingsView status={status} lastSync={lastSync} />}
@@ -111,23 +111,23 @@ export function ContentOS({ view }: { view: View }) {
   );
 }
 
-function WeekView({ items, week, onEdit, onRemix, onReject, onApprove, busyId }: {
+function WeekView({ items, week, onEdit, onReject, onApprove, busyId }: {
   items: ContentItem[]; week: ReturnType<typeof getPublishingWeek>;
-  onEdit: (item: ContentItem) => void; onRemix: (item: ContentItem) => void; onReject: (item: ContentItem) => void;
+  onEdit: (item: ContentItem) => void; onReject: (item: ContentItem) => void;
   onApprove: (item: ContentItem) => void; busyId: string;
 }) {
   return <section aria-labelledby="week-heading">
     <div className="section-heading"><div><h2 id="week-heading">Publishing week</h2><p>{formatDate(week.dates.Monday)} — {formatDate(week.dates.Friday)}</p></div><span className="week-code">{week.week}</span></div>
     <div className="week-grid">{WORKFLOW.map(({ day, category }) => {
       const item = items.find((candidate) => candidate.day === day && candidate.week === week.week);
-      return <DayCard key={day} day={day} category={category} plannedDate={week.dates[day]} item={item} onEdit={onEdit} onRemix={onRemix} onReject={onReject} onApprove={onApprove} busy={Boolean(item && busyId === item.id)} />;
+      return <DayCard key={day} day={day} category={category} plannedDate={week.dates[day]} item={item} onEdit={onEdit} onReject={onReject} onApprove={onApprove} busy={Boolean(item && busyId === item.id)} />;
     })}</div>
   </section>;
 }
 
-function DayCard({ day, category, plannedDate, item, onEdit, onRemix, onReject, onApprove, busy }: {
+function DayCard({ day, category, plannedDate, item, onEdit, onReject, onApprove, busy }: {
   day: Weekday; category: string; plannedDate: string; item?: ContentItem; busy: boolean;
-  onEdit: (item: ContentItem) => void; onRemix: (item: ContentItem) => void; onReject: (item: ContentItem) => void; onApprove: (item: ContentItem) => void;
+  onEdit: (item: ContentItem) => void; onReject: (item: ContentItem) => void; onApprove: (item: ContentItem) => void;
 }) {
   const status = item?.status ?? "Not Started";
   const actionable = item && status === "Ready for Review";
@@ -140,7 +140,7 @@ function DayCard({ day, category, plannedDate, item, onEdit, onRemix, onReject, 
       <span>{item ? `Updated ${formatTime(item.updatedAt)}` : "Awaiting source file"}</span>
     </div>
     {actionable && <div className="actions" aria-label={`${day} review actions`}>
-      <button onClick={() => onEdit(item)}>Edit</button><button onClick={() => onRemix(item)}>Remix</button><button onClick={() => onReject(item)}>Reject</button><button className="primary" onClick={() => onApprove(item)} disabled={busy}>{busy ? "Saving…" : "Approve"}</button>
+      <button onClick={() => onEdit(item)}>Edit</button><button onClick={() => onReject(item)}>Reject</button><button className="primary" onClick={() => onApprove(item)} disabled={busy}>{busy ? "Saving…" : "Approve"}</button>
     </div>}
   </article>;
 }
@@ -169,18 +169,16 @@ function ReviewModal({ modal, busy, onClose, onSaved, onError, onReject }: { mod
   const [value, setValue] = useState(modal.type === "edit" ? modal.item.finalPost : "");
   const [saving, setSaving] = useState(false);
   const save = async () => {
-    if (!value.trim()) { onError(modal.type === "remix" ? "Describe what should change." : "Final post text is required."); return; }
+    if (!value.trim()) { onError("Final post text is required."); return; }
     setSaving(true); onError("");
     try {
-      const endpoint = modal.type === "edit" ? "update" : "remix";
-      const payload = modal.type === "edit" ? { finalPost: value } : { instructions: value };
-      const item = await api<ContentItem>(`/api/content/${endpoint}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fileId: modal.item.fileId, expectedUpdatedAt: modal.item.updatedAt, ...payload }) });
-      onSaved(item, modal.type === "edit" ? "Saved to Google Drive and refreshed from the canonical file." : "Remixed in Google Drive and refreshed from the canonical file.");
+      const item = await api<ContentItem>("/api/content/update", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fileId: modal.item.fileId, expectedUpdatedAt: modal.item.updatedAt, finalPost: value }) });
+      onSaved(item, "Saved to Google Drive and refreshed from the canonical file.");
     } catch (caught) { onError(messageOf(caught)); }
     finally { setSaving(false); }
   };
-  const title = modal.type === "edit" ? "Edit final post" : modal.type === "remix" ? "Remix final post" : "Reject review package";
-  return <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}><div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div className="modal-header"><div><p className="day">{modal.item.day}</p><h2 id="modal-title">{title}</h2></div><button className="icon-button" onClick={onClose} aria-label="Close dialog">×</button></div>{modal.type === "reject" ? <><p>Rejecting removes this item from review and records Rejected in Drive. Nothing will be published.</p><label>Optional reason<textarea value={value} onChange={(event) => setValue(event.target.value)} rows={5} placeholder="Why should this package be rejected?" /></label><div className="modal-actions"><button onClick={onClose}>Cancel</button><button className="danger" onClick={() => onReject(value)} disabled={busy}>{busy ? "Rejecting…" : "Confirm reject"}</button></div></> : <><label>{modal.type === "edit" ? "Final post" : "What should change?"}<textarea value={value} onChange={(event) => setValue(event.target.value)} rows={modal.type === "edit" ? 16 : 7} autoFocus placeholder={modal.type === "remix" ? "Change the angle, structure, hook, or depth…" : undefined} /></label><p className="modal-note">Your change is saved only after Drive accepts it and the canonical file is re-read.</p><div className="modal-actions"><button onClick={onClose}>Cancel</button><button className="primary" onClick={() => void save()} disabled={saving}>{saving ? "Saving…" : modal.type === "edit" ? "Save to Drive" : "Create remix"}</button></div></>}</div></div>;
+  const title = modal.type === "edit" ? "Edit final post" : "Reject review package";
+  return <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}><div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div className="modal-header"><div><p className="day">{modal.item.day}</p><h2 id="modal-title">{title}</h2></div><button className="icon-button" onClick={onClose} aria-label="Close dialog">×</button></div>{modal.type === "reject" ? <><p>Rejecting removes this item from review and records Rejected in Drive. Nothing will be published.</p><label>Optional reason<textarea value={value} onChange={(event) => setValue(event.target.value)} rows={5} placeholder="Why should this package be rejected?" /></label><div className="modal-actions"><button onClick={onClose}>Cancel</button><button className="danger" onClick={() => onReject(value)} disabled={busy}>{busy ? "Rejecting…" : "Confirm reject"}</button></div></> : <><label>Final post<textarea value={value} onChange={(event) => setValue(event.target.value)} rows={16} autoFocus /></label><p className="modal-note">Your change is saved only after Drive accepts it and the canonical file is re-read.</p><div className="modal-actions"><button onClick={onClose}>Cancel</button><button className="primary" onClick={() => void save()} disabled={saving}>{saving ? "Saving…" : "Save to Drive"}</button></div></>}</div></div>;
 }
 
 function Status({ status }: { status: ContentStatus }) { return <span className={`status status-${status.toLowerCase().replaceAll(" ", "-")}`}>{status}</span>; }
