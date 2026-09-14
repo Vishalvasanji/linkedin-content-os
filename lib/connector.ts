@@ -110,10 +110,15 @@ export function normalizeItem(payload: unknown): ContentItem | null {
   const record = asRecord(value);
   const nested = asRecord(record.file ?? record.item ?? record.post ?? value);
   const title = textValue(nested.title, nested.name, nested.fileName, nested.sourcePackage);
-  const id = textValue(nested.id, nested.contentId, nested.content_id, nested.fileId, nested.driveFileId, nested.drive_file_id);
-  const fileId = textValue(nested.fileId, nested.driveFileId, nested.drive_file_id, nested.googleDriveFileId);
+  const url = textValue(nested.reviewPackageUrl, nested.review_package_url, nested.url, nested.webViewLink, nested.fileUrl);
+  const listedId = textValue(nested.id);
+  const explicitFileId = textValue(nested.fileId, nested.driveFileId, nested.drive_file_id, nested.googleDriveFileId);
+  const isDriveFile = /application\/vnd\.google-apps\./i.test(textValue(nested.mimeType, nested.mime_type)) || /https:\/\/(?:docs|drive)\.google\.com\//i.test(url);
+  const fileId = explicitFileId || (isDriveFile ? listedId : "");
+  const id = textValue(nested.contentId, nested.content_id, listedId, fileId);
   const day = titleCase(textValue(nested.day, dayFromTitle(title))) as Weekday;
-  const status = titleCase(textValue(nested.status, "Not Started")) as ContentStatus;
+  const content = textValue(nested.finalPost, nested.final_post, nested.body, nested.preview, nested.content, nested.documentText, nested.text);
+  const status = titleCase(textValue(nested.status, statusFromContent(content), "Not Started")) as ContentStatus;
   if (!id || !fileId || !ALLOWED_DAYS.has(day) || !ALLOWED_STATUSES.has(status)) return null;
   const plannedDate = normalizeDate(textValue(nested.plannedDate, nested.publicationDate, nested.publication_date, nested.date, dateFromTitle(title)));
   return {
@@ -125,8 +130,8 @@ export function normalizeItem(payload: unknown): ContentItem | null {
     plannedDate,
     status,
     category: textValue(nested.category, nested.contentCategory, nested.content_category, categoryFromTitle(title)),
-    finalPost: extractFinalPost(textValue(nested.finalPost, nested.final_post, nested.body, nested.preview, nested.content, nested.documentText, nested.text)),
-    reviewPackageUrl: safeDriveUrl(textValue(nested.reviewPackageUrl, nested.review_package_url, nested.url, nested.webViewLink, nested.fileUrl), fileId),
+    finalPost: extractFinalPost(content),
+    reviewPackageUrl: safeDriveUrl(url, fileId),
     updatedAt: textValue(nested.updatedAt, nested.updated_at, nested.modifiedTime, nested.modified_time, new Date(0).toISOString())
   };
 }
@@ -135,13 +140,13 @@ export function normalizeStatus(payload: unknown): ConnectorStatus {
   const value = asRecord(unwrapPayload(payload));
   const counts = asRecord(value.counts ?? value.fileCounts ?? value.folders);
   return {
-    healthy: value.healthy === true || value.ok === true || value.status === "ok" || value.status === "healthy",
-    lastSync: textValue(value.lastSync, value.lastSuccessfulSync, value.last_sync) || null,
+    healthy: value.healthy === true || value.connected === true || value.ok === true || value.status === "ok" || value.status === "healthy",
+    lastSync: textValue(value.lastSync, value.lastSuccessfulSync, value.last_sync, value.syncedAt) || null,
     counts: {
-      contentBrain: numberValue(counts.contentBrain, counts.content_brain, counts.contentBrainFileCount, value.contentBrainFileCount, counts["01 - Content Brain"]),
-      workingAssets: numberValue(counts.workingAssets, counts.working_assets, counts.workingAssetsFileCount, value.workingAssetsFileCount, counts["02 - Working Assets"]),
-      video: numberValue(counts.video, counts.videoFileCount, value.videoFileCount, counts["03 - Video"]),
-      published: numberValue(counts.published, counts.publishedFileCount, value.publishedFileCount, counts["04 - Published"])
+      contentBrain: folderCount(counts.contentBrain, counts.content_brain, counts.contentBrainFileCount, value.contentBrainFileCount, counts["01 - Content Brain"]),
+      workingAssets: folderCount(counts.workingAssets, counts.working_assets, counts.workingAssetsFileCount, value.workingAssetsFileCount, counts["02 - Working Assets"]),
+      video: folderCount(counts.video, counts.videoFileCount, value.videoFileCount, counts["03 - Video"]),
+      published: folderCount(counts.published, counts.publishedFileCount, value.publishedFileCount, counts["04 - Published"])
     },
     message: textValue(value.message)
   };
@@ -159,11 +164,24 @@ function numberValue(...values: unknown[]): number {
   const found = values.find((value) => typeof value === "number" || (typeof value === "string" && /^\d+$/.test(value)));
   return found === undefined ? 0 : Number(found);
 }
+function folderCount(...values: unknown[]): number {
+  for (const value of values) {
+    const record = asRecord(value);
+    const count = numberValue(value, record.itemCount, record.fileCount, record.count);
+    if (count || count === 0 && Object.keys(record).some((key) => ["itemCount", "fileCount", "count"].includes(key))) return count;
+  }
+  return 0;
+}
 function titleCase(value: string): string {
   return value.toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase()).replace("For Review", "for Review");
 }
 function dayFromTitle(title: string): string { return title.match(/Monday|Tuesday|Wednesday|Thursday|Friday/i)?.[0] ?? ""; }
 function dateFromTitle(title: string): string { return title.match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? ""; }
+function statusFromContent(content: string): string {
+  const value = content.match(/(?:^|\n)\s*Status:\s*([^\n]+)/i)?.[1]?.replace(/\([^)]*\)/g, "").trim() ?? "";
+  const status = titleCase(value) as ContentStatus;
+  return ALLOWED_STATUSES.has(status) ? status : "";
+}
 function categoryFromTitle(title: string): string {
   const match = title.match(/(?:Monday|Tuesday|Wednesday|Thursday|Friday)\s+(.+?)\s+(?:Review Package)?$/i);
   return match?.[1]?.replace(/^[-—]\s*/, "").replace(/\s+[-—]\s*$/, "") ?? "";

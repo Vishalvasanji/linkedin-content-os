@@ -14,7 +14,7 @@ Browser requests stay on the Next.js origin. App Router route handlers authentic
 
 ## Required Vercel configuration
 
-Set both environment variables for Production and Preview. Keep deployment access restricted to the owner/team using Vercel Authentication or an equivalent Vercel Deployment Protection policy.
+Set both environment variables for Production, Preview, and Development. Keep deployment access restricted to the owner/team using Vercel Authentication or an equivalent Vercel Deployment Protection policy.
 
 ## Safety properties
 

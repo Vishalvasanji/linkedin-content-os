@@ -6,7 +6,7 @@ export async function mutate(request: Request, action: "updatePost" | "approvePo
   const fileId = requiredString(body, "fileId", 256);
   const expectedUpdatedAt = requiredString(body, "expectedUpdatedAt", 256);
   const outgoing: Record<string, unknown> = { fileId, id: fileId, expectedUpdatedAt };
-  if (action === "updatePost") outgoing.finalPost = outgoing.body = requiredString(body, "finalPost");
+  if (action === "updatePost") outgoing.finalPost = outgoing.body = outgoing.content = requiredString(body, "finalPost");
   if (action === "remixPost") outgoing.instructions = outgoing.remixInstruction = requiredString(body, "instructions", 4000);
   if (action === "rejectPost" && typeof body.reason === "string") outgoing.reason = body.reason.trim().slice(0, 4000);
   await callConnector(action, { method: "POST", body: outgoing, retry: false });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalizeItem, normalizeList } from "./connector";
+import { normalizeItem, normalizeList, normalizeStatus } from "./connector";
 
 describe("connector normalization", () => {
   it("normalizes snake-case Drive records", () => {
@@ -8,5 +8,11 @@ describe("connector normalization", () => {
   it("drops malformed records", () => { expect(normalizeList({ data: { items: [{ id: "bad" }] } })).toEqual([]); });
   it("drops index-only seed rows without a canonical Drive file ID", () => {
     expect(normalizeList({ data: { items: [{ id: "2026-W37-TUE", title: "2026-09-08 — Tuesday POV", week: "2026-W37", day: "Tuesday", status: "Approved" }] } })).toEqual([]);
+  });
+  it("normalizes Drive file listings and parses status from document text", () => {
+    expect(normalizeItem({ success: true, id: "drive-file-1", name: "2026-09-14 — Monday Housing News Roundup — Review Package", content: "Status: Ready for Review (not approved)\n\nFinal LinkedIn Post\nThe canonical post.\n\nSelected Developments", updatedAt: "2026-09-14T10:00:00.000Z", url: "https://docs.google.com/document/d/drive-file-1/edit" })).toMatchObject({ id: "drive-file-1", fileId: "drive-file-1", status: "Ready for Review", finalPost: "The canonical post." });
+  });
+  it("normalizes the established connector status response", () => {
+    expect(normalizeStatus({ success: true, connected: true, syncedAt: "2026-09-14T10:00:00.000Z", folders: { contentBrain: { itemCount: 8 }, workingAssets: { itemCount: 1 }, video: { itemCount: 2 }, published: { itemCount: 3 } } })).toEqual({ healthy: true, lastSync: "2026-09-14T10:00:00.000Z", counts: { contentBrain: 8, workingAssets: 1, video: 2, published: 3 }, message: "" });
   });
 });
