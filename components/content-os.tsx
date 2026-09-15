@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ApiEnvelope, ConnectorStatus, ContentItem, ContentStatus, Weekday } from "@/lib/types";
 import { STATUSES } from "@/lib/types";
+import { mergeItems } from "@/lib/sync";
 import { getPublishingWeek, WORKFLOW } from "@/lib/week";
 
 type View = "week" | "approved" | "library" | "settings";
@@ -54,8 +55,15 @@ export function ContentOS({ view }: { view: View }) {
         const changes = await api<unknown>(`/api/content/changes?since=${encodeURIComponent(lastSync)}`);
         const ids = changedIds(changes);
         if (!ids.length) { setLastSync(new Date().toISOString()); return; }
-        const refreshed = await Promise.all(ids.map((id) => api<ContentItem>(`/api/content/file?id=${encodeURIComponent(id)}`)));
-        setItems((current) => mergeItems(current, refreshed));
+        const results = await Promise.allSettled(ids.map((id) => api<ContentItem>(`/api/content/file?id=${encodeURIComponent(id)}`)));
+        const refreshed: ContentItem[] = [];
+        const deletedIds = new Set<string>();
+        results.forEach((result, index) => {
+          if (result.status === "fulfilled") refreshed.push(result.value);
+          else if (result.reason instanceof ApiError && result.reason.code === "NOT_FOUND") deletedIds.add(ids[index]);
+          else throw result.reason;
+        });
+        setItems((current) => mergeItems(current, refreshed, deletedIds));
         setLastSync(new Date().toISOString());
       } catch (caught) {
         setError(messageOf(caught));
@@ -190,9 +198,14 @@ async function api<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, { ...init, cache: "no-store" });
   let payload: ApiEnvelope<T>;
   try { payload = await response.json() as ApiEnvelope<T>; }
-  catch { throw new Error("The server returned an unreadable response."); }
-  if (!response.ok || !payload.success || payload.data === undefined) throw new Error(payload.error || `Request failed (${response.status}).`);
+  catch { throw new ApiError("The server returned an unreadable response.", "MALFORMED_RESPONSE", response.status); }
+  if (!response.ok || !payload.success || payload.data === undefined) {
+    throw new ApiError(payload.error || `Request failed (${response.status}).`, payload.code || "REQUEST_FAILED", response.status);
+  }
   return payload.data;
+}
+class ApiError extends Error {
+  constructor(message: string, public code: string, public status: number) { super(message); }
 }
 function messageOf(error: unknown) { return error instanceof Error ? error.message : "An unexpected error occurred."; }
 function changedIds(value: unknown): string[] {
@@ -200,9 +213,6 @@ function changedIds(value: unknown): string[] {
   const record = value as Record<string, unknown>;
   const list = Array.isArray(value) ? value : ([record.files, record.changes, record.items, record.results].find(Array.isArray) ?? []);
   return (list as unknown[]).map((entry) => typeof entry === "string" ? entry : entry && typeof entry === "object" ? String((entry as Record<string, unknown>).fileId ?? (entry as Record<string, unknown>).id ?? "") : "").filter(Boolean);
-}
-function mergeItems(current: ContentItem[], incoming: ContentItem[]) {
-  const map = new Map(current.map((item) => [item.fileId, item])); incoming.forEach((item) => map.set(item.fileId, item)); return Array.from(map.values());
 }
 function formatDate(value: string) { const date = new Date(`${value}T12:00:00`); return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(date); }
 function formatTime(value: string) { const date = new Date(value); return Number.isNaN(date.getTime()) ? "Unknown" : new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(date); }
