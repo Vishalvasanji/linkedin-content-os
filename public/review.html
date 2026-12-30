@@ -5,9 +5,10 @@
 *{box-sizing:border-box}body{margin:0;background:#f6f7f9;color:#182536;font:16px/1.5 system-ui,-apple-system,sans-serif;--blue:#155cab;--muted:#586778;--rule:#dee3ea}button,input,textarea{font:inherit;color:inherit}button,a,label.add{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button,a.action,label.add{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid var(--rule);border-radius:11px;padding:9px 16px;background:#fff;text-decoration:none;font-size:.93rem;font-weight:600}button:hover,label.add:hover{background:#f1f5fa}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #85b7f1;outline-offset:2px}.primary{color:white;background:var(--blue);border-color:var(--blue)}.primary:hover{background:#104c91}.subtle{background:transparent;border-color:transparent;padding:8px;color:var(--muted)}svg{width:20px;height:20px;flex:none;vertical-align:middle}header{background:white;border-bottom:1px solid var(--rule)}.wide{max-width:1140px;padding:0 28px;margin:auto}.row,.actions,.brand,.by,.meta{display:flex;align-items:center;gap:10px}.row,.meta{justify-content:space-between}.brand{font-weight:700;font-size:1.15rem;letter-spacing:-.035em}.mark{width:34px;height:34px;color:white;background:var(--blue);display:grid;place-items:center;border-radius:10px}.mark svg{width:23px;height:23px}header .wide{height:72px}h1{font-size:1.85rem;letter-spacing:-.045em;margin:0}main{padding:32px 0 56px}.layout{display:grid;grid-template-columns:minmax(302px,360px) minmax(0,1fr);gap:30px;align-items:start}.left{min-width:0}.tabs{display:flex;gap:5px;margin:18px 0 15px;padding:4px;border-radius:12px;background:#e7ebf0}.tabs button{flex:auto;background:none;color:#49586b;border:0;font-size:.88rem;min-height:38px;padding:7px;border-radius:9px}.tabs [aria-pressed=true]{background:white;color:#152843;box-shadow:0 1px 4px #1f35461a}.stack{display:grid;gap:10px}.item{display:block;width:100%;min-width:0;font-weight:400;text-align:left;padding:16px 17px 17px;border-radius:14px}.item.selected{border-color:#3276c4;box-shadow:0 0 0 1px #3276c4;background:#f7fbff}.item strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:1.01rem;letter-spacing:-.018em;font-weight:620;line-height:1.38;margin-top:9px;overflow-wrap:anywhere}.meta,small,.muted{font-size:.875rem;color:var(--muted)}.meta{font-size:.81rem;gap:6px}.meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta time{flex:none}.card,dialog{background:white;border:1px solid var(--rule);border-radius:18px;box-shadow:0 4px 18px #162b4806}.card{overflow:hidden}.paper{padding:27px 30px 22px}.by{gap:12px}.avatar{width:45px;height:45px;display:grid;place-items:center;background:#e4edf8;color:#174f8c;border-radius:50%;font-weight:650;flex:none}.by b{display:block;letter-spacing:-.02em}.by small{display:block}.copy{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.62;margin:24px 0;font-size:1.04rem}.pill{font-size:.8rem;color:#475972;background:#eff2f6;font-weight:550;padding:5px 10px;border-radius:25px}.done{color:#256148;background:#e4f2e9}.foot{border-top:1px solid var(--rule);background:#fff;padding:18px 30px}.actions{flex-wrap:wrap}.actions .primary{margin-left:auto}.note{font-size:.87rem;color:var(--muted);margin:0 0 14px}.link{color:#185ea9;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:.875rem}.link svg{width:16px}textarea,input{padding:14px;width:100%;border:1px solid #bdc7d4;border-radius:10px;background:#fcfdff;outline-color:#2573bf}textarea{display:block;min-height:260px;resize:vertical;line-height:1.55;margin:16px 0 8px}dialog{width:min(460px,92vw);color:inherit;padding:24px}dialog::backdrop{background:#10203265;backdrop-filter:blur(3px)}h2{font-size:1.3rem;margin:0 0 10px;letter-spacing:-.025em}dialog p{margin:0 0 20px;color:#485667}dialog .actions{justify-content:end}.empty{text-align:center;padding:56px 24px}.empty p{color:var(--muted);font-size:.94rem}.empty svg{color:#4374ac;width:30px;height:30px;margin-bottom:14px}.mobile{display:none}.sub{margin:5px 0;color:var(--muted);font-size:.9rem}.banner{background:#fff3dc;padding:12px 16px;border-radius:12px;margin-bottom:16px;color:#714709}.media{display:block;width:100%;max-height:480px;object-fit:contain;background:#f6f7f9;border-radius:10px;margin:12px 0}.spread{margin-top:14px;flex-wrap:wrap}.padded{padding:24px}.sm{font-size:.85rem;min-height:38px;padding:6px 11px}.long{flex:1}#toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;background:#17283c;color:white;padding:12px 18px;border-radius:10px;z-index:4;pointer-events:none}.load{padding:40px 16px;text-align:center;color:#52667f}#toast:empty,[hidden]{display:none!important}.stack,.paper,.row,.by,.by>div,#detail{min-width:0}#detail{position:sticky;top:18px}.item .meta span{color:#416180;font-weight:550}.divide{margin:18px 0;border:0;border-top:1px solid var(--rule)}.headline{align-items:baseline}#sync{font-size:.84rem;color:var(--muted)}
 @media(max-width:780px){.wide{padding:0 16px}main{padding:20px 0 34px}header .wide{height:61px}.brand{font-size:1.05rem}.layout{display:block}.mobile{display:inline-flex}#detail{display:none;position:static}.open #detail{display:block}.open .left,.open #new,.open #refresh,.open .brand{display:none}.open #back{display:flex}.paper{padding:19px 16px 15px}.open main{padding-top:12px}.open main.wide{padding:0 9px}.open .card{overflow:visible}.foot{padding:14px 13px calc(14px + env(safe-area-inset-bottom));position:sticky;bottom:0;border-radius:0 0 16px 16px;box-shadow:0 -3px 12px #10203908}.copy{font-size:1rem;line-height:1.55;margin:20px 0}.avatar{width:39px;height:39px}.by{gap:9px}.by b{font-size:.94rem}.by small{font-size:.805rem}.actions{gap:7px}.actions button,.actions a.action{padding:10px 12px;font-size:.89rem}.actions .primary{flex:auto}.foot .note{margin:0 0 9px;font-size:.82rem}.tabs button{min-height:42px}.item{padding:17px;background:white!important;border:1px solid var(--rule)!important;box-shadow:none!important}h1{font-size:1.65rem}header .actions{gap:4px}textarea{min-height:44dvh}#back{padding-left:0}#sync{font-size:.79rem}.spread{gap:6px}.actions button svg{width:17px}.pill{font-size:.76rem}.card{border-radius:15px}.open header .wide{justify-content:flex-start}.open header{margin-bottom:10px}}
 #back{display:none}@media(max-width:375px){.avatar{display:none}.actions button{padding:8px 10px}.actions button svg{display:none}.tabs button{font-size:.81rem}}
+#connection{display:flex;align-items:center;gap:6px;margin-top:5px;color:var(--muted);font-size:.83rem}#connection:before{content:"";height:8px;width:8px;background:#a7b0be;border-radius:50%}#connection.ready:before{background:#168357}.sent{display:block;color:#167049;margin-top:7px;font-size:.82rem}
 </style></head><body>
 <header><div class="wide row"><div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 3h13v18H4zM8 8h5M8 12h3M12 16l3 3 7-9"/></svg></span>Post Review</div><button id="back" class="subtle">All posts</button><div class="actions"><button class="subtle" title="Refresh posts" aria-label="Refresh posts" id="refresh"></button><button id="new" class="primary">New post</button></div></div></header>
-<div class="wide"><main><div id="alert" role="alert" hidden class="banner"></div><div class="layout"><section class="left"><div class="row headline"><h1>LinkedIn</h1><span id="sync" aria-live="polite"></span></div><nav class="tabs" aria-label="Post status" id="tabs"></nav><div id="queue" class="stack"></div></section><section id="detail" aria-label="Post preview"></section></div></main></div>
+<div class="wide"><main><div id="alert" role="alert" hidden class="banner"></div><div class="layout"><section class="left"><div class="row headline"><h1>LinkedIn</h1><span id="sync" aria-live="polite"></span></div><div role="status" id="connection">Checking Buffer…</div><nav class="tabs" aria-label="Post status" id="tabs"></nav><div id="queue" class="stack"></div></section><section id="detail" aria-label="Post preview"></section></div></main></div>
 <dialog id="confirm"><h2></h2><p></p><div class="actions"><button id="cancel">Cancel</button><button id="yes" class="primary"></button></div></dialog><div id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id), tabs=['Review','Approved','Passed'];
@@ -20,6 +21,15 @@ const date=d=>/^\d{4}-\d\d-\d\d$/.test(d)?new Date(d+'T12:00:00').toLocaleDateSt
 const valid=t=>!!t.trim()&&t.length<=3000&&!/^(status|content id|primary pillar|proposed publication|media concept|agent.?s? notes|final written post|review package|research, fact check|source links)\s*[:—-]/im.test(t);
 const localKey='review.local.v1';
 let all=[],page=0,active=null,editing=false,busy=false,epoch=0,thumb='',image=null,toastTimer,confirmAction,final=false;
+let destination=null;
+async function connect(){
+ const line=$('connection');
+ try{const d=await api('buffer');if(!d.connected||d.service!=='linkedin')throw Error();
+ destination=d.name;line.className='ready';line.textContent='Buffer connected · '+destination}
+ catch{destination=null;line.className='';line.textContent='Buffer unavailable · Refresh to retry'}
+}
+const receiptKey=i=>'buffer.v1.'+i.fileId+'.'+i.updatedAt;
+function receipt(i){try{return localStorage.getItem(receiptKey(i))||''}catch{return ''}}
 function localPosts(){try{return JSON.parse(localStorage.getItem(localKey)||'[]')}catch{return []}}
 function notify(msg){$('toast').textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',3900)}
 function warn(msg=''){$('alert').textContent=msg;$('alert').hidden=!msg}
@@ -39,7 +49,7 @@ function guard(fn){if(busy)return;if(editing&&$('editor')&&$('editor').value!==a
 function syncList(){
  const list=all.filter(i=>status(i)===page);
  $('tabs').innerHTML=tabs.map((t,j)=>'<button data-tab="'+j+'" aria-pressed="'+(j===page)+'">'+t+' '+all.filter(i=>status(i)===j).length+'</button>').join('');
- $('queue').innerHTML=list.map(i=>{let parts=label(i);return '<button data-post="'+esc(i.fileId)+'" class="item '+(i.fileId===active?.fileId?'selected':'')+'"><div class="meta"><span>'+esc(parts.length>1?parts[0]:i.category||'LinkedIn post')+'</span><time>'+date(i.plannedDate)+'</time></div><strong>'+esc(parts.slice(1).join(' — ')||parts[0])+'</strong></button>'}).join('')||'<div class="card empty">'+icon('file')+'<h2>'+['No posts to review','No approved posts','No passed posts'][page]+'</h2><p>'+['Use New post to draft on this device.','Approved copy will appear here for final review.','Posts you pass on will appear here.'][page]+'</p></div>';
+ $('queue').innerHTML=list.map(i=>{let parts=label(i);return '<button data-post="'+esc(i.fileId)+'" class="item '+(i.fileId===active?.fileId?'selected':'')+'"><div class="meta"><span>'+esc(parts.length>1?parts[0]:i.category||'LinkedIn post')+'</span><time>'+date(i.plannedDate)+'</time></div><strong>'+esc(parts.slice(1).join(' — ')||parts[0])+'</strong>'+(receipt(i)?'<span class="sent">'+(receipt(i)==='pending'?'Check Buffer':'Sent to Buffer')+'</span>':'')+'</button>'}).join('')||'<div class="card empty">'+icon('file')+'<h2>'+['No posts to review','No approved posts','No passed posts'][page]+'</h2><p>'+['Use New post to draft on this device.','Approved copy will appear here for final review.','Posts you pass on will appear here.'][page]+'</p></div>';
 }
 function reset(){epoch++;clearMedia();active=null;editing=false;document.body.classList.remove('open');$('detail').innerHTML='';warn();syncList()}
 function switchTo(t){page=t;reset();if(!matchMedia('(max-width:780px)').matches){const i=all.find(x=>status(x)===page);if(i)openPost(i,false)}window.scrollTo(0,0)}
@@ -47,7 +57,7 @@ $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)guard(()=>swit
 $('queue').onclick=e=>{const b=e.target.closest('[data-post]');if(b)guard(()=>openPost(all.find(i=>i.fileId===b.dataset.post)))};
 function replaceItem(v){const idx=all.findIndex(x=>x.fileId===v.fileId);if(idx===-1)all.unshift(v);else all[idx]=v}
 async function load(){
- reset();refreshId++;const now=epoch;$('sync').textContent='Refreshing…';$('refresh').disabled=true;
+ reset();connect();refreshId++;const now=epoch;$('sync').textContent='Refreshing…';$('refresh').disabled=true;
  let list=[],error='';
  try{list=await api('review');if(!Array.isArray(list))throw Error('Invalid review list.')}
  catch(e){list=[];error=e.message}
@@ -92,10 +102,15 @@ function render(){
  note='This version is outside the approval queue.';tools=button('duplicate','Revise as new draft','primary');
  }else if(isApproved){
  if(thumb)content+='<img class="media" alt="Attached graphic preview" src="'+thumb+'">';
- if(!final){
- content+='<div class="row spread">'+(image?button('remove','Remove graphic','sm'):'<label class="add sm" for="asset">'+icon('photo')+'Add graphic</label><input hidden id="asset" type="file" accept="image/png,image/jpeg,image/webp">')+'<small>'+(image?'For this handoff only':'Optional')+'</small></div>';
- note='Check the exact text and any graphic before sharing. Nothing has been sent.';
- tools=button('duplicate','Revise','subtle','edit')+button('final','Final approval','primary','check');
+ const sent=receipt(i);
+ if(sent){
+ const pending=sent==='pending';
+ note=pending?'Delivery unconfirmed. Check Buffer drafts and the queue before retrying.':'Saved to Buffer as a LinkedIn draft. Open Buffer to check the schedule. Draft ID '+esc(sent);
+ tools=(pending?button('resetSend','Review again','subtle'):i.local?button('clearDevice','Remove local copy','subtle'):button('duplicate','Revise','subtle'))+'<a class="action primary" href="https://publish.buffer.com/" target="_blank" rel="noreferrer">Open Buffer</a>';
+ }else if(!final){
+ content+='<div class="row spread">'+(image?button('remove','Remove graphic','sm'):'<label class="add sm" for="asset">'+icon('photo')+'Add graphic</label><input hidden id="asset" type="file" accept="image/png,image/jpeg">')+'<small>'+(image?'For this draft only':'JPG or PNG · 4 MB')+'</small></div>';
+ note='Check the text and graphic. You’ll choose the posting time in Buffer.';
+ tools=button('duplicate','Revise','subtle','edit')+button('final','Send to Buffer','primary','layers');
  }else{
  note='Choose Buffer in the share sheet, then select your LinkedIn profile and schedule there. Check the queue before sharing again.';
  tools=button('undo','Back','subtle')+button('copy','Copy text')+(navigator.share?button('share','Share to Buffer','primary','layers'):'<a class="action primary" href="https://publish.buffer.com/" target="_blank" rel="noreferrer">Open Buffer</a>');
@@ -105,7 +120,7 @@ function render(){
  note='Approve the words first. You can add a graphic before the final check.';
  tools=button('pass','Pass','subtle')+button('edit','Edit','','edit')+button('approve','Approve copy','primary','check')
  }}
- $('detail').innerHTML='<article class="card"><div class="paper"><div class="row"><div class="by"><span class="avatar">VV</span><div><b>Vishal Vasanji</b><small>LinkedIn · '+(editing?'Editing':'Post preview')+'</small></div></div><span class="pill '+(isApproved?'done':'')+'">'+(final?'Final approval':isApproved?'Copy approved':passed?'Passed':editing?'Draft':'In review')+'</span></div>'+content+'</div><div class="foot"><p class="note">'+note+'</p><div class="actions">'+tools+'</div></div></article>';
+ $('detail').innerHTML='<article class="card"><div class="paper"><div class="row"><div class="by"><span class="avatar">VV</span><div><b>Vishal Vasanji</b><small>LinkedIn · '+(editing?'Editing':'Post preview')+'</small></div></div><span class="pill '+(isApproved?'done':'')+'">'+(receipt(i)?(receipt(i)==='pending'?'Check Buffer':'Sent to Buffer'):final?'Final approval':isApproved?'Copy approved':passed?'Passed':editing?'Draft':'In review')+'</span></div>'+content+'</div><div class="foot"><p class="note">'+note+'</p><div class="actions">'+tools+'</div></div></article>';
  if(editing){$('editor').value=t;$('editor').oninput=count;count();$('editor').focus({preventScroll:true})}
 }
 function count(){const e=$('editor');if(e){$('count').textContent=e.value.length+' / 3,000';document.querySelector('[data-do="save"]').disabled=busy||!valid(e.value)}}
@@ -137,12 +152,39 @@ async function write(action){
  }catch(e){warn(e.message);notify('Change unconfirmed. Check the saved copy.');if(editing&&!current.local&&!$('backup')){const b=document.createElement('button');b.id='backup';b.textContent='Keep as a new device draft';b.onclick=()=>{draft($('editor').value);write('update')};$('alert').append(' ',b)}}
  finally{lock(false)}
 }
-async function verify(){
+async function verify(direct=false){
  const i=active;lock(true);
  try{const latest=i.local?localPosts().find(v=>v.fileId===i.fileId):await read(i);
  if(!latest||latest.status!=='Approved'||latest.finalPost!==i.finalPost||latest.updatedAt!==i.updatedAt||latest.fileId!==i.fileId||!valid(i.finalPost))throw Error('Copy changed. Refresh and check the new version.');
- final=true;render();warn()
+ final=true;warn();
+ if(direct)await deliver(i);else render()
  }catch(e){warn(e.message);notify('Final approval paused. Please refresh.')}finally{lock(false)}
+}
+async function deliver(i){
+ if(!final||i!==active||receipt(i)){render();return}
+ const key=receiptKey(i), form=new FormData();
+ form.set('fileId',i.fileId);form.set('version',i.updatedAt);form.set('text',i.finalPost);
+ form.set('source',i.local?'device':'drive');form.set('approval','final');
+ if(image)form.set('graphic',image);
+ localStorage.setItem(key,'pending');
+ notify('Sending to Buffer…');
+ try{
+ const r=await fetch('/api/buffer',{method:'POST',headers:{'X-Review-Action':'save-buffer-draft'},body:form});
+ const result=await r.json();
+ if(!r.ok||!result.success){
+ if(['INVALID_ORIGIN','INVALID_FORM','INVALID_DRAFT','STALE_DRAFT','IMAGE_FORMAT','UPLOAD_FAILED','CHANNEL_UNAVAILABLE','DECLINED','BUFFER_CONFIG','BUFFER_API','CHECK_QUEUE'].includes(result.code))localStorage.removeItem(key);
+ throw Error(result.error||'Check Buffer before trying again.')
+ }
+ if(result.data.status!=='draft'||!result.data.id)throw Error('Check your Buffer drafts.');
+ localStorage.setItem(key,result.data.id);notify('Saved to Buffer. Nothing scheduled.');
+ }catch(e){warn(e.message);notify(receipt(i)?'Check Buffer before trying again.':e.message)}
+ finally{final=false;syncList();render()}
+}
+async function confirmSend(){
+ if(receipt(active)){render();return}
+ if(!destination){lock(true);await connect();lock(false)}
+ if(!destination){ask('Buffer unavailable','You can use the manual share options or refresh to retry the connection.','Manual options',()=>verify(false));return}
+ ask('Send to Buffer?', 'Approve the '+(image?'text and graphic':'text')+' for '+destination+' on LinkedIn. This saves an unscheduled draft.','Approve & send',()=>verify(true))
 }
 function handoff(){
  if(!final||active?.status!=='Approved'||busy)return;
@@ -152,7 +194,7 @@ function handoff(){
  navigator.share(data).then(()=>notify('Share sheet closed. Confirm the schedule in Buffer.')).catch(e=>{if(e.name!=='AbortError')warn('Sharing failed. Copy the text and open Buffer instead.')}).finally(()=>lock(false))
 }
 $('detail').onchange=e=>{if(e.target.id!=='asset'||final||active.status!=='Approved')return;const file=e.target.files[0];if(!file)return;
- if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10*1024*1024){warn('Choose a JPEG, PNG or WebP file under 10 MB.');return}
+ if(!['image/jpeg','image/png'].includes(file.type)||!file.size||file.size>4000000){warn('Choose a JPEG or PNG up to 4 MB.');return}
  clearMedia();warn();image=file;thumb=URL.createObjectURL(file);render()
 };
 $('detail').onclick=e=>{
@@ -166,7 +208,9 @@ $('detail').onclick=e=>{
  if(a==='save')write('update');
  if(a==='pass')ask('Pass on this post?', 'Move this draft to Passed. You can still open it later.','Pass',()=>write('reject'));
  if(a==='approve')ask('Approve this copy?', 'Keep this exact wording for final review. Nothing goes to Buffer yet.','Approve copy',()=>write('approve'));
- if(a==='final')ask('Ready for Buffer?',(image?'Approve the copy and attached graphic.':'Approve a text-only post.')+' You will choose Buffer and the posting time next.','Confirm',verify);
+ if(a==='final')confirmSend();
+ if(a==='clearDevice'&&active.local&&receipt(active)&&receipt(active)!=='pending')ask('Remove local copy?','This removes the saved copy on this device. The Buffer draft stays in Buffer.','Remove local copy',()=>{const id=active.fileId;localStorage.setItem(localKey,JSON.stringify(localPosts().filter(i=>i.fileId!==id)));localStorage.removeItem(receiptKey(active));all=all.filter(i=>i.fileId!==id);switchTo(0)});
+ if(a==='resetSend')ask('Checked Buffer?','Only retry if you verified this post is missing from Buffer.','I checked',()=>{if(receipt(active)==='pending')localStorage.removeItem(receiptKey(active));final=false;syncList();render()});
  if(a==='share')handoff();
  if(a==='copy'&&final&&active.status==='Approved')navigator.clipboard.writeText(active.finalPost).then(()=>notify('Copied. Paste into Buffer.')).catch(()=>warn('Select and copy the post text above.'));
 };
