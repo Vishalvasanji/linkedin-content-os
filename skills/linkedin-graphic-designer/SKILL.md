@@ -1,6 +1,6 @@
 ---
 name: linkedin-graphic-designer
-description: "Design local HTML, CSS and SVG graphics for approved LinkedIn posts on youth sports, housing development and affordable housing. Give a concept only before copy approval."
+description: "Design local HTML, CSS and SVG graphics for approved LinkedIn posts on youth sports, housing development, affordable housing and AI. Give a concept only before copy approval."
 ---
 
 # Graphic Designer
@@ -11,8 +11,9 @@ Confirm the specific copy version, source figures and approval. A draft, Ready f
 
 ## Step 2. Choose one visual idea
 
-Use the same visual identity for all three topics. Vary the information design with the reader's question.
+Use the same visual identity for all four topics. Vary the information design with the reader's question.
 
+- AI. Show one concrete change in the workflow or one verified comparison. Make human review visible where relevant. Keep the image simple, avoid decorative robots and fabricated dashboards, and remove sensitive inputs and account details.
 - Youth sports. Try a season-cost breakdown, practice diagram or parent checklist. Use generic player markers, anonymous examples and no identifiable children, team schedules, jersey numbers or private records. Never substitute invented figures for missing costs.
 - Housing development. Use a site comparison, delivery timeline, floor plan annotation or cost comparison. Mark conceptual plans and separate estimates from bids.
 - Affordable housing. Show a verified financing breakdown, a rent calculation or a preservation spotlight. Keep units, dates, geography, household size and applicable income limits clear where relevant.

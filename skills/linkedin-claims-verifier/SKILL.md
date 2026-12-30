@@ -1,6 +1,6 @@
 ---
 name: linkedin-claims-verifier
-description: "Check youth sports, housing development and affordable housing posts and graphics for accuracy, privacy, dates, scope, financing and calculations."
+description: "Check youth sports, housing development, affordable housing and AI posts and graphics for accuracy, privacy, dates, scope, financing and calculations."
 ---
 
 # Claims Verifier
@@ -28,6 +28,12 @@ Multiple sources only count as corroboration if they are independent. Apply the 
 - Genuine independence means separately gathered data or separately conducted analysis. Two sources are independent only when neither could have copied the other and they do not share a common upstream origin.
 
 ## Step 3. Check evidence for the selected topic
+
+Never treat a Reddit or LinkedIn thread as proof of prevalence, product performance or professional advice. Verify the underlying claim separately. Credit the correct platform in private notes and remove identifying details from anecdotes.
+
+### AI
+
+Verify model or product, version, plan, date and applicable limitations. Separate announcements from shipped features and reported outcomes from reproducible results. For savings or productivity compare equivalent tasks, quality, labor including checks and rework, and total cost. Never turn a benchmark into a general promise. Label illustrations and do not imply Vishal tested a tool without evidence. Remove credentials, customer data and private prompts from examples and visuals.
 
 ### Youth sports
 

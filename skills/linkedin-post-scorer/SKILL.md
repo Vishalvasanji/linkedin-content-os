@@ -1,6 +1,6 @@
 ---
 name: linkedin-post-scorer
-description: "Review Vishal's LinkedIn posts on youth sports, housing development and affordable housing for credibility, relevance, privacy and readiness for approval."
+description: "Review Vishal's LinkedIn posts on youth sports, housing development, affordable housing and AI for credibility, relevance, privacy and readiness for approval."
 ---
 
 # Post Scorer
@@ -11,9 +11,9 @@ Use the draft, its required format, confirmed voice guidance and the claim ledge
 
 ## Step 2. Check blockers first
 
-If a Strategy brief exists, check the draft against its reader, decision and distinct angle. Hold claims of platform-wide popularity or momentum unsupported by the sample. The strategist's ranking is not a performance prediction or an approval.
+If a Strategy brief exists, check the draft against its reader, decision and distinct angle. Hold claims of platform-wide popularity or momentum unsupported by the sample. Preserve the distinction between a Reddit observation, a LinkedIn discussion and a verified fact. Check for copied cross-posts and any identifying details. The strategist's ranking is not a performance prediction or an approval.
 
-Hold for unsupported material claims, wrong calculations, unverified personal experience, confidential detail, missing required facts or repetition without a new implication. For youth sports check the relevance to parents or coaches, accuracy of any rule, protection of minors and absence of forced business analogies. Hold if a child can be identified from combined clues. For housing development check the residential scope and actual delivery decision. For affordable housing check the specific effect on access, rents, funding or preservation. For a housing spotlight, confirm credit and local need. For news, check event window and story count. For a carousel, compare every slide with the source. If evidence or the index is missing, label that check pending. Approval remains a human decision regardless of scores.
+Hold for unsupported material claims, wrong calculations, unverified personal experience, confidential detail, missing required facts or repetition without a new implication. For youth sports check the relevance to parents or coaches, accuracy of any rule, protection of minors and absence of forced business analogies. Hold if a child can be identified from combined clues. For AI check that the reader has a real decision, that tool claims are current, and that reported benefits account for human review and comparable output. Allow standalone AI. For housing development check the residential scope and actual delivery decision. For affordable housing check the specific effect on access, rents, funding or preservation. For a housing spotlight, confirm credit and local need. For news, check event window and story count. For a carousel, compare every slide with the source. If evidence or the index is missing, label that check pending. Approval remains a human decision regardless of scores.
 
 ## Step 3. Score the post
 

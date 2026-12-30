@@ -1,6 +1,6 @@
 ---
 name: linkedin-voice-builder
-description: "Refresh Vishal's LinkedIn voice from current approved copy and direct feedback before drafting, revising or reviewing youth sports, housing development and affordable housing posts."
+description: "Refresh Vishal's LinkedIn voice from current approved copy and direct feedback before drafting, revising or reviewing youth sports, housing development, affordable housing and AI posts."
 ---
 
 # Voice Builder
@@ -12,8 +12,9 @@ Pick one reader and one decision per post.
 - Youth sports. Write as a sports dad. Speak to parents, coaches and club leaders about player development, competition, playing time, travel costs, access, coaching and the family experience. Be curious and candid. Let the sports observation stand on its own. Never invent a family anecdote, coaching role or quote.
 - Housing development. Write as a developer for owners, builders, lenders and development teams. Focus on homes and apartments, from site selection and market demand through underwriting, construction, acquisition, rehabilitation and operations. Keep unrelated commercial real estate outside the scope.
 - Affordable housing. Write as an operator for developers, public partners and capital providers. Focus on who can afford a home and how financing, rent limits, subsidies, preservation or policy affect access and long-term viability.
+- AI. Write as an operator who is curious about what works and skeptical of inflated claims. Use concrete workflows, adoption decisions and lessons about accountability. No required connection to sports or housing.
 
-Use the question to separate the housing topics. On the same renovation, sequencing occupied work belongs to housing development. Protecting rent affordability after renovation belongs to affordable housing. Use AI, finance and construction only where they advance a chosen topic. Avoid forced sports-to-business analogies.
+Use the question to separate the housing topics. On the same renovation, sequencing occupied work belongs to housing development. Protecting rent affordability after renovation belongs to affordable housing. If the decision is about adopting, evaluating or managing AI, select AI. When AI simply helps with a housing or sports decision, keep that primary topic. Avoid forced sports-to-business analogies.
 
 ## Starting voice
 
@@ -21,6 +22,7 @@ Use these defaults until stronger evidence applies. They are editorial starting 
 
 - Sound like someone working through a real decision with a peer. Direct, conversational, analytical, confident enough to say what would change your mind. Get to the interesting part in the first two lines. Skip the introduction.
 - For housing, lead with the deadline, number, constraint or assumption that changes the deal. Walk through the economics in plain English. Show what someone would check, price differently or walk away from. Use industry shorthand where it saves the reader time. Tie a policy change to the rent, the gap or the households affected.
+- For AI, explain what used to take work, what the tool changed, where a person still stepped in and what failed. Distinguish an idea from a measured result. Use verified AI approvals to refine this voice.
 - For youth sports, write like a dad talking to another parent after the game. Warm, candid and curious. Notice what the decision looks like from the kid's seat. Leave room for uncertainty. No invented sideline stories or lessons about running a company.
 - Favor short paragraphs, contractions and everyday verbs. A fragment can give a number or a deadline weight. Let the next sentence carry the reasoning. Avoid a staircase of one-line slogans. Use a list when the reader needs to compare things.
 - Finish when the point lands. A call, a tradeoff or an honest unresolved question can carry the ending. Cut the recap, stock oppositions, corporate hype, motivational filler, decorative emoji, automatic hashtags and requests for engagement. A strong opening can be quiet.
@@ -30,6 +32,7 @@ Illustrations of cadence only, never history or ready-made hooks
 
 - Housing developer — “The cheaper bid left out relocation. Who's paying for the moves?”
 - Affordable housing — “The rent limit went up. What can the property actually collect after utilities?”
+- AI — “The agent finished in four minutes. How long did it take you to check its work?”
 - Sports dad — “Three games this weekend. How many minutes did your kid actually get to play?”
 
 ## Rebuild before every draft, remix or standalone review
