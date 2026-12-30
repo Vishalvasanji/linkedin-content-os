@@ -1,5 +1,6 @@
 import { failure, success } from "@/lib/api";
-import { ConnectorError, callConnector, normalizeItem } from "@/lib/connector";
+import { indexRead } from "@/lib/index-store";
+import { ConnectorError } from "@/lib/connector";
 import { profile, checkExisting, createDraft, upload } from "@/lib/buffer";
 
 export const dynamic = "force-dynamic";
@@ -32,8 +33,7 @@ export async function POST(request: Request) {
         typeof version !== "string" || !version || version.startsWith("1970") || version.length>256 ||
         typeof text !== "string" || !text.trim() || text.length>3000 ||
         /^(status|content id|primary pillar|proposed publication|media concept|agent.?s? notes|final written post|review package|research, fact check|source links)\s*[:—-]/im.test(text) ||
-        (source!=="drive" && source!=="device") ||
-        (source==="device" && !/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(fileId)) ||
+        source!=="sheet" ||
         (graphic!==null && (!(graphic instanceof File) || graphic.size<1 || graphic.size>4000000)) ||
         form.getAll("graphic").length>1)
       throw new ConnectorError("Review and approve the complete post first.",400,"INVALID_DRAFT");
@@ -41,15 +41,16 @@ export async function POST(request: Request) {
     if (inProgress.has(fileId)) throw new ConnectorError("A send is in progress.",409,"IN_PROGRESS");
     inProgress.add(fileId);
     try {
-      if (source==="drive") {
-        const current = normalizeItem(await callConnector("file",{params:{id:fileId,fileId},retry:false}));
-        if (!current || current.fileId!==fileId || current.status!=="Approved" ||
-            current.updatedAt!==version || current.finalPost!==text)
-          throw new ConnectorError("Drive copy changed. Refresh and approve it again.",409,"STALE_DRAFT");
+      async function verifyApproval() {
+        const current=await indexRead(String(fileId));
+        if (current.status!=="Approved" || current.updatedAt!==version || current.finalPost!==text)
+          throw new ConnectorError("Sheet copy changed. Refresh and check approval again.",409,"STALE_DRAFT");
       }
+      await verifyApproval();
       const channel = await profile();
       await checkExisting(channel,text);
       const asset = graphic ? await upload(graphic,channel.organizationId) : undefined;
+      await verifyApproval();
       return success(await createDraft(channel,text,asset),201);
     } finally { inProgress.delete(fileId); }
   } catch (error) { return failure(error); }

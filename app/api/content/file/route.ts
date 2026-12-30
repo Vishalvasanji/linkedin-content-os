@@ -1,4 +1,4 @@
-import { callConnector, normalizeItem } from "@/lib/connector";
+import { indexRead } from "@/lib/index-store";
 import { ConnectorError } from "@/lib/connector";
 import { failure, success } from "@/lib/api";
 
@@ -7,8 +7,6 @@ export async function GET(request: Request) {
   try {
     const id = new URL(request.url).searchParams.get("id");
     if (!id) throw new ConnectorError("id is required.", 400, "INVALID_REQUEST");
-    const item = normalizeItem(await callConnector("file", { params: { id, fileId: id } }));
-    if (!item) throw new ConnectorError("The Drive file no longer exists.", 404, "NOT_FOUND");
-    return success(item);
+    return success(await indexRead(id));
   } catch (error) { return failure(error); }
 }

@@ -23,6 +23,7 @@ export interface ContentItem {
   finalPost: string;
   reviewPackageUrl: string;
   updatedAt: string;
+  lastUpdated?: string;
 }
 
 export interface ConnectorStatus {

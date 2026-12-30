@@ -1,8 +1,5 @@
-import { randomUUID } from "node:crypto";
 import type { ConnectorStatus, ContentItem, ContentStatus, Weekday } from "./types";
 
-const MASTER_CONTENT_INDEX_ID = "17PkSdromqJ9CMwBsKt-W6xGXyqi4yDQmNa5acCaQQzM";
-const MASTER_CONTENT_INDEX_SHEET = "Content Index";
 const ALLOWED_DAYS = new Set<Weekday>(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]);
 const ALLOWED_STATUSES = new Set<ContentStatus>([
   "Not Started", "Generating", "Needs Recording", "Ready for Review", "Approved", "Rejected", "Published"
@@ -12,83 +9,6 @@ export class ConnectorError extends Error {
   constructor(message: string, public status = 502, public code = "CONNECTOR_ERROR") {
     super(message);
   }
-}
-
-interface ConnectorOptions {
-  method?: "GET" | "POST";
-  params?: Record<string, string | number | boolean | undefined>;
-  body?: Record<string, unknown>;
-  retry?: boolean;
-}
-
-function config() {
-  const url = process.env.LINKEDIN_OS_CONNECTOR_URL;
-  const secret = process.env.LINKEDIN_OS_API_SECRET;
-  if (!url || !secret) throw new ConnectorError("The Drive connector is not configured.", 503, "NOT_CONFIGURED");
-  return { url, secret };
-}
-
-export async function callConnector(action: string, options: ConnectorOptions = {}): Promise<unknown> {
-  const { url, secret } = config();
-  const method = options.method ?? "GET";
-  const requestId = randomUUID();
-  const endpoint = new URL(url);
-  endpoint.searchParams.set("action", action);
-  endpoint.searchParams.set("secret", secret);
-  endpoint.searchParams.set("apiSecret", secret);
-  endpoint.searchParams.set("requestId", requestId);
-  endpoint.searchParams.set("masterContentIndexId", MASTER_CONTENT_INDEX_ID);
-  endpoint.searchParams.set("sheet", MASTER_CONTENT_INDEX_SHEET);
-  for (const [key, value] of Object.entries(options.params ?? {})) {
-    if (value !== undefined) endpoint.searchParams.set(key, String(value));
-  }
-
-  const attempts = method === "GET" && options.retry !== false ? 2 : 1;
-  let lastError: unknown;
-  for (let attempt = 0; attempt < attempts; attempt += 1) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
-    try {
-      const response = await fetch(endpoint, {
-        method,
-        redirect: "follow",
-        cache: "no-store",
-        headers: method === "POST" ? { "Content-Type": "text/plain;charset=utf-8" } : undefined,
-        body: method === "POST" ? JSON.stringify({ action, secret, apiSecret: secret, requestId, ...options.body }) : undefined,
-        signal: controller.signal
-      });
-      const text = await response.text();
-      let payload: unknown;
-      try {
-        payload = JSON.parse(text);
-      } catch {
-        throw new ConnectorError("The Drive connector returned a malformed response.", 502, "MALFORMED_RESPONSE");
-      }
-      if (!response.ok) throw new ConnectorError(`Drive connector request failed (${response.status}).`, response.status);
-      const record = asRecord(payload);
-      if (record.success === false) {
-        const message = typeof record.error === "string" ? record.error : "Drive connector rejected the request.";
-        if (/unauthor/i.test(message)) throw new ConnectorError("The Drive connector rejected its server credentials.", 401, "UNAUTHORIZED");
-        if (/conflict|changed|expectedUpdatedAt/i.test(message)) {
-          throw new ConnectorError("This review package changed in Google Drive. Refresh before continuing.", 409, "CONFLICT");
-        }
-        throw new ConnectorError(message, 502);
-      }
-      console.info(JSON.stringify({ event: "connector_request", requestId, action, result: "success", timestamp: new Date().toISOString() }));
-      return payload;
-    } catch (error) {
-      lastError = error;
-      if (error instanceof ConnectorError && error.status < 500) throw error;
-      if (attempt + 1 < attempts) continue;
-    } finally {
-      clearTimeout(timeout);
-    }
-  }
-  if (lastError instanceof ConnectorError) throw lastError;
-  if (lastError instanceof Error && lastError.name === "AbortError") {
-    throw new ConnectorError("The Drive connector timed out. Try again.", 504, "TIMEOUT");
-  }
-  throw new ConnectorError("The Drive connector could not be reached.", 502);
 }
 
 export function unwrapPayload(payload: unknown): unknown {

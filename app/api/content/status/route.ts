@@ -1,8 +1,9 @@
-import { callConnector, normalizeStatus } from "@/lib/connector";
-import { failure, success } from "@/lib/api";
-
-export const dynamic = "force-dynamic";
+import {indexList} from "@/lib/index-store";
+import {failure,success} from "@/lib/api";
+export const dynamic="force-dynamic";
 export async function GET() {
-  try { return success(normalizeStatus(await callConnector("status"))); }
-  catch (error) { return failure(error); }
+  try {
+    const list=await indexList();
+    return success({healthy:true,lastSync:new Date().toISOString(),message:"Content Index connected",counts:{workingAssets:list.length}});
+  } catch(error) {return failure(error);}
 }

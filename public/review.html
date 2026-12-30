@@ -16,10 +16,10 @@ const icons={refresh:'M20 10a8 8 0 1 0-2 7M20 4v6h-6',edit:'M14 5l5 5M4 20l5-1L2
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>';
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const status=i=>i.status==='Approved'?1:i.status==='Rejected'?2:0;
-const label=i=>i.local?['On this device',i.finalPost.trim().split('\n')[0]]:i.title.replace(/^\d{4}-\d\d-\d\d\s*[—–-]\s*/,'').replace(/\s*[—–-]\s*Gate\s*\d.*$/i,'').split(/\s+[—–]\s+/);
+const label=i=>i.title.replace(/^\d{4}-\d\d-\d\d\s*[—–-]\s*/,'').replace(/\s*[—–-]\s*Gate\s*\d.*$/i,'').split(/\s+[—–]\s+/);
 const date=d=>/^\d{4}-\d\d-\d\d$/.test(d)?new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
 const valid=t=>!!t.trim()&&t.length<=3000&&!/^(status|content id|primary pillar|proposed publication|media concept|agent.?s? notes|final written post|review package|research, fact check|source links)\s*[:—-]/im.test(t);
-const localKey='review.local.v1';
+
 let all=[],page=0,active=null,editing=false,busy=false,epoch=0,thumb='',image=null,toastTimer,confirmAction,final=false;
 let destination=null;
 async function connect(){
@@ -30,7 +30,6 @@ async function connect(){
 }
 const receiptKey=i=>'buffer.v1.'+i.fileId+'.'+i.updatedAt;
 function receipt(i){try{return localStorage.getItem(receiptKey(i))||''}catch{return ''}}
-function localPosts(){try{return JSON.parse(localStorage.getItem(localKey)||'[]')}catch{return []}}
 function notify(msg){$('toast').textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',3900)}
 function warn(msg=''){$('alert').textContent=msg;$('alert').hidden=!msg}
 function lock(on){busy=on;document.querySelectorAll('button,textarea').forEach(b=>b.disabled=on);if(!on)count()}
@@ -49,7 +48,7 @@ function guard(fn){if(busy)return;if(editing&&$('editor')&&$('editor').value!==a
 function syncList(){
  const list=all.filter(i=>status(i)===page);
  $('tabs').innerHTML=tabs.map((t,j)=>'<button data-tab="'+j+'" aria-pressed="'+(j===page)+'">'+t+' '+all.filter(i=>status(i)===j).length+'</button>').join('');
- $('queue').innerHTML=list.map(i=>{let parts=label(i);return '<button data-post="'+esc(i.fileId)+'" class="item '+(i.fileId===active?.fileId?'selected':'')+'"><div class="meta"><span>'+esc(parts.length>1?parts[0]:i.category||'LinkedIn post')+'</span><time>'+date(i.plannedDate)+'</time></div><strong>'+esc(parts.slice(1).join(' — ')||parts[0])+'</strong>'+(receipt(i)?'<span class="sent">'+(receipt(i)==='pending'?'Check Buffer':'Sent to Buffer')+'</span>':'')+'</button>'}).join('')||'<div class="card empty">'+icon('file')+'<h2>'+['No posts to review','No approved posts','No passed posts'][page]+'</h2><p>'+['Use New post to draft on this device.','Approved copy will appear here for final review.','Posts you pass on will appear here.'][page]+'</p></div>';
+ $('queue').innerHTML=list.map(i=>{let parts=label(i);return '<button data-post="'+esc(i.fileId)+'" class="item '+(i.fileId===active?.fileId?'selected':'')+'"><div class="meta"><span>'+esc(parts.length>1?parts[0]:i.category||'LinkedIn post')+'</span><time>'+date(i.plannedDate)+'</time></div><strong>'+esc(parts.slice(1).join(' — ')||parts[0])+'</strong>'+(receipt(i)?'<span class="sent">'+(receipt(i)==='pending'?'Check Buffer':'Sent to Buffer')+'</span>':'')+'</button>'}).join('')||'<div class="card empty">'+icon('file')+'<h2>'+['No posts to review','No approved posts','No passed posts'][page]+'</h2><p>'+['Use New post to add a draft to the Content Index.','Approved copy will appear here for final review.','Posts you pass on will appear here.'][page]+'</p></div>';
 }
 function reset(){epoch++;clearMedia();active=null;editing=false;document.body.classList.remove('open');$('detail').innerHTML='';warn();syncList()}
 function switchTo(t){page=t;reset();if(!matchMedia('(max-width:780px)').matches){const i=all.find(x=>status(x)===page);if(i)openPost(i,false)}window.scrollTo(0,0)}
@@ -63,40 +62,34 @@ async function load(){
  catch(e){list=[];error=e.message}
  $('refresh').disabled=false;
  if(now!==epoch){$('sync').textContent='Refresh when ready';return}
- if(error&&all.length){warn('Showing the last list. '+error);$('sync').textContent='Offline';return}
- all=[...localPosts(),...list.filter(i=>i.status!=='Published')];
- $('sync').textContent=error?'On this device':'Updated just now';
+ all=error?[]:list;
+ $('sync').textContent=error?'Unavailable':'Content Index updated';
  switchTo(page);
- if(error)warn('Drive unavailable. '+error);
- const pending=list.filter(i=>i.status==='Not Started'&&i.fileId!==active?.fileId);let failures=0;
- async function detail(){while(pending.length&&generation===refreshId){const i=pending.shift();
- try{const v=await read(i);if(generation===refreshId&&i.fileId!==active?.fileId&&all.includes(i)){if(v.status==='Published')all=all.filter(a=>a!==i);else replaceItem(v);syncList()}}catch{failures++}}}
- const generation=++refreshId;await Promise.all([detail(),detail()]);
- if(generation===refreshId&&failures)$('sync').textContent='Some statuses pending'
+ if(error)warn('Could not read the Content Index. '+error)
 }
 let refreshId=0;
 function showOpen(show){if(show){document.body.classList.add('open');window.scrollTo(0,0)}}
 async function openPost(post,show=true){
  if(!post)return;const id=++epoch;editing=false;clearMedia();active=post;warn();showOpen(show);syncList();
  $('detail').innerHTML='<div class="card load" role="status">Opening post…</div>';
- try{const v=post.local?post:await read(post);if(id!==epoch)return;
+ try{const v=await read(post);if(id!==epoch)return;
  if(v.fileId!==post.fileId||v.status==='Published')throw Error('This post is no longer available for review.');
  active=v;replaceItem(v);page=status(v);syncList();render()
  }catch(e){if(id===epoch)$('detail').innerHTML='<div class="card padded"><p>'+esc(e.message)+'</p><button data-do="retry">Try again</button></div>'}
 }
 function button(cmd,title,style='',symbol=''){return '<button data-do="'+cmd+'" class="'+style+'">'+(symbol?icon(symbol):'')+title+'</button>'}
 function render(){
- const i=active,t=i.finalPost||'',good=valid(t),isApproved=i.status==='Approved',passed=i.status==='Rejected',readonly=!i.local&&(!i.updatedAt||i.updatedAt.startsWith('1970')||!['Approved','Ready for Review','Rejected'].includes(i.status));
+ const i=active,t=i.finalPost||'',good=valid(t),isApproved=i.status==='Approved',passed=i.status==='Rejected',readonly=(!i.updatedAt||i.updatedAt.startsWith('1970')||!['Approved','Ready for Review','Rejected'].includes(i.status));
  let tools='',note='',content='';
- const pkg=i.local?'<small>This device only</small>':'<a class="link" href="'+esc(i.reviewPackageUrl)+'" target="_blank" rel="noopener noreferrer">'+icon('file')+'Review notes</a>';
+ const pkg=!i.reviewPackageUrl?'<small>Content Index</small>':'<a class="link" href="'+esc(i.reviewPackageUrl)+'" target="_blank" rel="noopener noreferrer">'+icon('file')+'Review notes</a>';
  if(editing){
  content='<textarea id="editor" aria-label="LinkedIn post text" placeholder="Write or paste your LinkedIn post…" rows="12"></textarea><div class="row">'+pkg+'<small id="count"></small></div>';
- note=i.local?'Saved in this browser only. Device drafts stay out of automatic style learning.':'Saving updates your Drive draft. Approval is separate.';
+ note='Save to the Content Index. Approval is separate.';
  tools=button('cancel','Cancel','subtle')+button('save','Save draft','primary');
  }else{
  content='<div class="copy">'+esc(t||'No standalone LinkedIn copy found. Open the review notes to check this draft.')+'</div><div class="row">'+pkg+'<small>'+t.length.toLocaleString('en-US')+' characters</small></div>';
  if(readonly||!good){
- note='This version needs a copy check. Open the source or create a clean draft on this device.';
+ note='This version needs a copy check. Open the source or create a new sheet draft.';
  tools=button('duplicate','Create draft','primary');
  }else if(passed){
  note='This version is outside the approval queue.';tools=button('duplicate','Revise as new draft','primary');
@@ -106,7 +99,7 @@ function render(){
  if(sent){
  const pending=sent==='pending';
  note=pending?'Delivery unconfirmed. Check Buffer drafts and the queue before retrying.':'Saved to Buffer as a LinkedIn draft. Open Buffer to check the schedule. Draft ID '+esc(sent);
- tools=(pending?button('resetSend','Review again','subtle'):i.local?button('clearDevice','Remove local copy','subtle'):button('duplicate','Revise','subtle'))+'<a class="action primary" href="https://publish.buffer.com/" target="_blank" rel="noreferrer">Open Buffer</a>';
+ tools=(pending?button('resetSend','Review again','subtle'):button('duplicate','Revise','subtle'))+'<a class="action primary" href="https://publish.buffer.com/" target="_blank" rel="noreferrer">Open Buffer</a>';
  }else if(!final){
  content+='<div class="row spread">'+(image?button('remove','Remove graphic','sm'):'<label class="add sm" for="asset">'+icon('photo')+'Add graphic</label><input hidden id="asset" type="file" accept="image/png,image/jpeg">')+'<small>'+(image?'For this draft only':'JPG or PNG · 4 MB')+'</small></div>';
  note='Check the text and graphic. You’ll choose the posting time in Buffer.';
@@ -117,7 +110,7 @@ function render(){
  if(navigator.share)tools+='<a class="link" href="https://publish.buffer.com/" target="_blank" rel="noreferrer">Open Buffer</a>';if(!navigator.share)note='Copy the approved text, then open Buffer to paste it and schedule. Attach your graphic there if needed.';
  }
  }else{
- note=i.local?'Device drafts stay out of automatic style learning.':'Edit as often as you like before approving. Approval locks this wording.';
+ note='Edit as often as you like before approving. Approval locks this wording.';
  tools=button('pass','Pass','subtle')+button('edit','Edit','','edit')+button('approve','Approve copy','primary','check')
  }}
  $('detail').innerHTML='<article class="card"><div class="paper"><div class="row"><div class="by"><span class="avatar">VV</span><div><b>Vishal Vasanji</b><small>LinkedIn · '+(editing?'Editing':'Post preview')+'</small></div></div><span class="pill '+(isApproved?'done':'')+'">'+(receipt(i)?(receipt(i)==='pending'?'Check Buffer':'Sent to Buffer'):final?'Final approval':isApproved?'Copy approved':passed?'Passed':editing?'Draft':'In review')+'</span></div>'+content+'</div><div class="foot"><p class="note">'+note+'</p><div class="actions">'+tools+'</div></div></article>';
@@ -125,7 +118,7 @@ function render(){
 }
 function count(){const e=$('editor');if(e){$('count').textContent=e.value.length+' / 3,000';document.querySelector('[data-do="save"]').disabled=busy||!valid(e.value)}}
 function draft(text=''){
- reset();active={local:true,fileId:crypto.randomUUID(),title:'Draft',status:'Ready for Review',finalPost:text,plannedDate:new Date().toLocaleDateString('sv-SE'),updatedAt:''};
+ reset();active={fileId:'MANUAL-'+crypto.randomUUID(),title:'Draft',status:'Ready for Review',finalPost:text,plannedDate:new Date().toLocaleDateString('sv-SE'),updatedAt:''};
  editing=true;page=0;showOpen(true);syncList();render()
 }
 function cancelEdit(){if(!active.updatedAt){switchTo(page);return}editing=false;render()}
@@ -136,27 +129,18 @@ async function write(action){
  lock(true);warn();
  try{
  const target=action==='approve'?'Approved':action==='reject'?'Rejected':'Ready for Review';
- let result;
- if(current.local){
- const local=localPosts(),original=local.find(x=>x.fileId===current.fileId);
- if((original?.updatedAt||'')!==current.updatedAt)throw Error('Another tab changed this draft. Refresh before continuing.');
- result={...current,status:target,updatedAt:new Date().toISOString(),finalPost:t};
- if(!original)result.originalDraft=current.finalPost||t;
- if(action==='approve')result.approvedCopy=t;
- localStorage.setItem(localKey,JSON.stringify([result,...local.filter(x=>x.fileId!==current.fileId)]))
- }else{
- result=await api('content/'+action,{fileId:current.fileId,expectedUpdatedAt:current.updatedAt,...(action==='update'?{finalPost:t}:action==='approve'?{expectedPost:t}:{}),...(action==='reject'?{reason:'Passed during review'}:{})});
- if(result.fileId!==current.fileId||result.status!==target||result.finalPost!==t)throw Error('The saved version could not be confirmed. Check the Drive document before continuing.')
- }
+ const op=current.updatedAt?action:'create';
+ const result=await api('content/'+op,{fileId:current.fileId,expectedUpdatedAt:current.updatedAt,...(action==='update'?{finalPost:t}:action==='approve'?{expectedPost:t}:{})});
+ if(result.fileId!==current.fileId||result.status!==target||result.finalPost!==t)throw Error('Check the saved version in the Content Index.')
  active=result;editing=false;replaceItem(result);page=status(result);syncList();render();
- notify(action==='approve'?'Copy approved. Nothing sent.':action==='reject'?'Moved to Passed':current.local?'Saved on this device':'Saved in Drive');
+ notify(action==='approve'?'Copy approved. Nothing sent.':action==='reject'?'Moved to Passed':'Saved in the Content Index');
  if(action==='reject')switchTo(0)
- }catch(e){warn(e.message);notify('Change unconfirmed. Check the saved copy.');if(editing&&!current.local&&!$('backup')){const b=document.createElement('button');b.id='backup';b.textContent='Keep as a new device draft';b.onclick=()=>{draft($('editor').value);write('update')};$('alert').append(' ',b)}}
+ }catch(e){warn(e.message);notify('Change unconfirmed. Check the saved copy.')}
  finally{lock(false)}
 }
 async function verify(direct=false){
  const i=active;lock(true);
- try{const latest=i.local?localPosts().find(v=>v.fileId===i.fileId):await read(i);
+ try{const latest=await read(i);
  if(!latest||latest.status!=='Approved'||latest.finalPost!==i.finalPost||latest.updatedAt!==i.updatedAt||latest.fileId!==i.fileId||!valid(i.finalPost))throw Error('Copy changed. Refresh and check the new version.');
  final=true;warn();
  if(direct)await deliver(i);else render()
@@ -166,7 +150,7 @@ async function deliver(i){
  if(!final||i!==active||receipt(i)){render();return}
  const key=receiptKey(i), form=new FormData();
  form.set('fileId',i.fileId);form.set('version',i.updatedAt);form.set('text',i.finalPost);
- form.set('source',i.local?'device':'drive');form.set('approval','final');
+ form.set('source','sheet');form.set('approval','final');
  if(image)form.set('graphic',image);
  localStorage.setItem(key,'pending');
  notify('Sending to Buffer…');
@@ -174,7 +158,7 @@ async function deliver(i){
  const r=await fetch('/api/buffer',{method:'POST',headers:{'X-Review-Action':'save-buffer-draft'},body:form});
  const result=await r.json();
  if(!r.ok||!result.success){
- if(['INVALID_ORIGIN','INVALID_FORM','INVALID_DRAFT','STALE_DRAFT','IMAGE_FORMAT','UPLOAD_FAILED','CHANNEL_UNAVAILABLE','DECLINED','BUFFER_CONFIG','BUFFER_API','CHECK_QUEUE'].includes(result.code))localStorage.removeItem(key);
+ if(['INVALID_ORIGIN','INVALID_FORM','INVALID_DRAFT','STALE_DRAFT','NOT_FOUND','INDEX_UNAVAILABLE','DUPLICATE_ID','CONFLICT','IMAGE_FORMAT','UPLOAD_FAILED','CHANNEL_UNAVAILABLE','DECLINED','BUFFER_CONFIG','BUFFER_API','CHECK_QUEUE'].includes(result.code))localStorage.removeItem(key);
  throw Error(result.error||'Check Buffer before trying again.')
  }
  if(result.data.status!=='draft'||!result.data.id)throw Error('Check your Buffer drafts.');
@@ -211,7 +195,6 @@ $('detail').onclick=e=>{
  if(a==='pass')ask('Pass on this post?', 'Move this draft to Passed. You can still open it later.','Pass',()=>write('reject'));
  if(a==='approve')ask('Approve this copy?', 'Keep this exact wording for final review. Nothing goes to Buffer yet.','Approve copy',()=>write('approve'));
  if(a==='final')confirmSend();
- if(a==='clearDevice'&&active.local&&receipt(active)&&receipt(active)!=='pending')ask('Remove local copy?','This removes the saved copy on this device. The Buffer draft stays in Buffer.','Remove local copy',()=>{const id=active.fileId;localStorage.setItem(localKey,JSON.stringify(localPosts().filter(i=>i.fileId!==id)));localStorage.removeItem(receiptKey(active));all=all.filter(i=>i.fileId!==id);switchTo(0)});
  if(a==='resetSend')ask('Checked Buffer?','Only retry if you verified this post is missing from Buffer.','I checked',()=>{if(receipt(active)==='pending')localStorage.removeItem(receiptKey(active));final=false;syncList();render()});
  if(a==='share')handoff();
  if(a==='copy'&&final&&active.status==='Approved')navigator.clipboard.writeText(active.finalPost).then(()=>notify('Copied. Paste into Buffer.')).catch(()=>warn('Select and copy the post text above.'));
@@ -220,5 +203,14 @@ $('new').innerHTML=icon('plus')+'New post';$('new').onclick=()=>guard(()=>draft(
 $('refresh').innerHTML=icon('refresh');$('refresh').onclick=()=>guard(load);
 $('back').innerHTML=icon('back')+'All posts';$('back').onclick=()=>guard(()=>{reset();window.scrollTo(0,0)});
 window.onbeforeunload=e=>{if(busy||editing&&$('editor')?.value!==active.finalPost){e.preventDefault();e.returnValue=''}};
+// Refresh on return without discarding edits or a staged graphic.
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden||busy||editing||image||final||$('confirm').open)return;
+ if(active&&document.body.classList.contains('open')){
+   const selected=active, token=epoch;
+   read(selected).then(v=>{if(token===epoch&&!busy&&!editing&&selected===active&&v.updatedAt!==selected.updatedAt)load()})
+    .catch(()=>{if(token===epoch&&!editing&&!busy&&selected===active)load()});
+ }else load()
+});
 load()
 </script></body></html>

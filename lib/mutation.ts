@@ -1,4 +1,5 @@
-import { callConnector, normalizeItem, ConnectorError } from "./connector";
+import {callIndex,indexRead,indexItem} from "./index-store";
+import { ConnectorError } from "./connector";
 import { readJson, requiredString, success } from "./api";
 import type { ContentItem } from "./types";
 
@@ -16,36 +17,31 @@ export function contentIdFor(item: Pick<ContentItem, "id" | "fileId" | "week" | 
   return item.id !== item.fileId ? item.id : `${item.week}-${DAY_CODES[item.day]}`;
 }
 
-export async function mutate(request: Request, action: "updatePost" | "approvePost" | "rejectPost") {
+export async function mutate(request: Request, action: "createPost" | "updatePost" | "approvePost" | "rejectPost") {
   if (request.headers.get("origin") !== new URL(request.url).origin) throw new ConnectorError("Open the review page before editing.", 403, "INVALID_ORIGIN");
   const body = await readJson(request);
   const fileId = requiredString(body, "fileId", 256);
-  const expectedUpdatedAt = requiredString(body, "expectedUpdatedAt", 256);
-  const current = normalizeItem(await callConnector("file", { params: { id: fileId, fileId } }));
-  if (!current) throw new ConnectorError("The Drive file could not be read before updating it.", 502, "MALFORMED_RESPONSE");
-  if (current.fileId !== fileId || current.updatedAt !== expectedUpdatedAt || current.updatedAt === new Date(0).toISOString())
-    throw new ConnectorError("Draft changed. Refresh before continuing.",409,"CONFLICT");
-  if (current.status === "Approved" || current.status === "Published")
-    throw new ConnectorError("This version is locked. Start a separate revision.", 409, "LOCKED_COPY");
-  if (action === "approvePost" && (current.status !== "Ready for Review" || !current.finalPost.trim() ||
-      current.finalPost.length > 3000 || body.expectedPost !== current.finalPost))
+  if (action === "createPost") {
+    if (!/^MANUAL-[0-9a-f-]{36}$/.test(fileId)) throw new ConnectorError("Invalid draft ID.",400,"INVALID_REQUEST");
+    const text=requiredString(body,"finalPost",3000);
+    const created=indexItem(await callIndex("create",{id:fileId,text}));
+    if(created.id!==fileId || created.status!=="Ready for Review" || created.finalPost!==text)
+      throw new ConnectorError("Could not verify new sheet row.",409,"UNVERIFIED_COPY");
+    return success(created,201);
+  }
+  const expectedUpdatedAt = requiredString(body,"expectedUpdatedAt",256);
+  const current = await indexRead(fileId);
+  if (current.updatedAt !== expectedUpdatedAt)
+    throw new ConnectorError("The sheet changed. Refresh before continuing.",409,"CONFLICT");
+  if (current.status !== "Ready for Review")
+    throw new ConnectorError("This version is locked. Start a separate revision.",409,"LOCKED_COPY");
+  if (action === "approvePost" && (!current.finalPost.trim() || current.finalPost.length>3000 || body.expectedPost!==current.finalPost))
     throw new ConnectorError("Check this draft before approving.",409,"NOT_READY");
-  const outgoing: Record<string, unknown> = {
-    fileId,
-    id: fileId,
-    contentId: contentIdFor(current),
-    expectedUpdatedAt
-  };
-  if (action === "updatePost") outgoing.finalPost = outgoing.body = outgoing.content = requiredString(body, "finalPost");
-  if (action === "rejectPost" && typeof body.reason === "string") outgoing.reason = body.reason.trim().slice(0, 4000);
-  await callConnector(action, { method: "POST", body: outgoing, retry: false });
-  const canonical = normalizeItem(await callConnector("file", { params: { id: fileId, fileId } }));
-  if (!canonical) throw new ConnectorError("The updated Drive file could not be re-read.", 502, "MALFORMED_RESPONSE");
-  const expectedStatus = action === "approvePost" ? "Approved" : action === "rejectPost" ? "Rejected" : "Ready for Review";
-  const expectedPost = action === "updatePost" ? outgoing.finalPost : current.finalPost;
-  if (canonical.fileId !== fileId || contentIdFor(canonical) !== contentIdFor(current) ||
-      canonical.status !== expectedStatus || canonical.finalPost !== expectedPost ||
-      canonical.updatedAt === new Date(0).toISOString())
-    throw new ConnectorError("Could not verify this version. Check the saved Drive copy before continuing.", 409, "UNVERIFIED_COPY");
-  return success(canonical);
+  const expectedPost = action==="updatePost" ? requiredString(body,"finalPost",3000) : current.finalPost;
+  const op=action==="updatePost"?"edit":action==="approvePost"?"approve":"reject";
+  const expectedStatus=op==="edit"?"Ready for Review":op==="approve"?"Approved":"Rejected";
+  const saved = indexItem(await callIndex(op,{id:fileId,version:expectedUpdatedAt,text:expectedPost}));
+  if(saved.id!==fileId || saved.finalPost!==expectedPost || saved.status!==expectedStatus)
+    throw new ConnectorError("Could not verify the saved sheet version. Refresh before continuing.",409,"UNVERIFIED_COPY");
+  return success(saved);
 }
