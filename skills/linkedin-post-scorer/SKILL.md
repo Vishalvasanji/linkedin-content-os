@@ -22,10 +22,7 @@ Use 1-10 per available dimension. Give one concrete reason and the highest-impac
 - With history, cite the relevant pattern. Without it, label the hook score editorial and leave historical fit unavailable
 
 ### Voice match (1 to 10)
-If voice.md exists, check its instructions.
-- Does the post match tone, rhythm, sentence length from voice.md?
-- Does it violate any rule in voice.md's absence patterns section (what the voice never does)?
-Without voice files, use confirmed author samples from their post data. Otherwise use the confirmed baseline and mark historical fit unavailable.
+Use the writer's linkedin-voice-builder snapshot for this version, or refresh it for a standalone review. Check opening, rhythm, vocabulary, specificity and closing against the intended reader and explicit preferences. Identify the most generic line and a specific improvement if needed. Distinguish observed tendencies from hard requirements. Give the comparable sample count in private notes. With fewer than three, rate editorial fit only and leave historical fit provisional. Never penalize variation solely for departing from a prior template. Never count the draft under review as its own evidence.
 
 ### Value density (1 to 10)
 - Is the takeaway specific enough that someone would save or share it?
@@ -37,7 +34,7 @@ Without voice files, use confirmed author samples from their post data. Otherwis
 
 ### Review readiness (1 to 10)
 - Are all claims supported, required items covered, and edits complete? Do not infer authorship from style.
-- Are there any red flags: banned words listed in voice.md's absence patterns, generic phrases, corporate tone?
+- Are there any red flags: explicitly disallowed wording, generic phrases, corporate tone?
 
 ## Step 4. Return the decision
 

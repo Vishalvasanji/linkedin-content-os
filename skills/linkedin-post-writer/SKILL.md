@@ -28,28 +28,24 @@ Use linkedin-niche-research for new evidence and linkedin-claims-verifier for cl
 
 ## Step 3. Write the draft
 
-Use linkedin-voice-builder for author guidance. If profile files exist, apply them.
-- Read voice.md for tone, rhythm, hook style, CTA style, and the absence patterns section (what the voice never does)
-- Read about-me.md for audience and topic context
-- Match the sentence length and paragraph rhythm from voice.md
-- Avoid every banned word, structure, and pattern listed in voice.md's absence section
-- Use the hook pattern that fits the chosen angle
-- For a series, make each hook understandable without earlier parts. Lead with the outcome and a specific number only when the source supports it.
+Run linkedin-voice-builder before composing each new post, edit or remix. Refresh the approved copy from Step 1 and apply the resulting working profile for this reader and format. Use pending and rejected drafts only for repetition checks or explicit feedback. When a history check is unavailable, use the starting voice and flag the gap privately. Keep the profile and its evidence out of the post.
+
+For a series, make each hook understandable without earlier parts. Lead with the outcome and a specific number only when the source supports it.
 Write in US English. Use short paragraphs. No calls for comments, filler, pressure to share or automatic hashtags. Reserve first-person accounts for documented experience. Keep private sources out of public text.
 
 Use these formats as defaults. Keep the requested topic even if it differs from the day's default. For youth sports use a parent POV, a sourced explainer, a carousel or a sideline observation on any requested day. Never apply a deal checklist to sports. For a general housing project adapt the spotlight to verified scope, stage, cost and execution without assuming tax credits. Use the LIHTC checklist only for an affordable housing spotlight.
 
-- Monday  Housing News Roundup. Lead with the connecting implication. For three to five verified developments give the event, affected party and practical consequence. Close with the common signal. Hold if fewer qualify.
-- Tuesday  Thoughtful POV. State one decision rule. Explain the tradeoff using a concrete example and end with how it changes the decision. Aim for 800-1,000 characters and six to nine short paragraphs.
-- Wednesday  Deal Spotlight. Highlight a recent LIHTC project, prioritizing Louisiana, then the Southeast. Name the project, city, state, developer, stage, units, total development cost, cost per unit and population served. Give one or two sentences each on the work and the documented community need. Credit collaborators. No implied involvement. Keep the tone positive.
-- Thursday  Educational carousel, if requested. Draft a caption and numbered slide copy only. Open with a decision, explain one mechanism, show a clearly labeled example and finish with a practical takeaway. Keep video paused. Do not change a calendar.
-- Friday  Operator's Notebook or youth sports observation. Start with one specific constraint from real work or verified observation. Explain how it affects a decision. End with a useful principle or genuine uncertainty. Do not invent meetings or decisions.
+- Monday — Housing News Roundup. Lead with the connecting implication. For three to five verified developments give the event, affected party and practical consequence. Close with the common signal. Hold if fewer qualify.
+- Tuesday — Thoughtful POV. State one decision rule. Explain the tradeoff using a concrete example and end with how it changes the decision. Aim for 800-1,000 characters and six to nine short paragraphs.
+- Wednesday — Deal Spotlight. Highlight a recent LIHTC project, prioritizing Louisiana, then the Southeast. Name the project, city, state, developer, stage, units, total development cost, cost per unit and population served. Give one or two sentences each on the work and the documented community need. Credit collaborators. No implied involvement. Keep the tone positive.
+- Thursday — Educational carousel, if requested. Draft a caption and numbered slide copy only. Open with a decision, explain one mechanism, show a clearly labeled example and finish with a practical takeaway. Keep video paused. Do not change a calendar.
+- Friday — Operator's Notebook or youth sports observation. Start with one specific constraint from real work or verified observation. Explain how it affects a decision. End with a useful principle or genuine uncertainty. Do not invent meetings or decisions.
 
 ## Step 4. Review and iterate
 
-Run linkedin-post-scorer. Resolve blocking findings before marking Ready for Review. Return paste-ready text separately from the review notes. Include date, format, pillar, intended reader, character count, angle, evidence ledger, spacing check and ONE graphic concept. Include story exclusions for a roundup or the project calculation and proposed credits for a spotlight. If working in a review system and authorized, save the package and update the matching index record once. Never claim an unverified save.
+Run linkedin-post-scorer with the same working profile and evidence counts. Resolve blocking findings before marking Ready for Review. Return paste-ready text separately from the review notes. Include date, format, pillar, intended reader, character count, angle, evidence ledger, spacing check and ONE graphic concept. Include story exclusions for a roundup or the project calculation and proposed credits for a spotlight. If working in a review system and authorized, save the package and update the matching index record once. Never claim an unverified save.
 
-Stop for **Approve / Edit / Remix / Reject**. Approve locks the copy. Edit locks an exact final replacement supplied by the author. An editing request alone requires another review. Remix changes the argument, structure or emphasis. Reject replaces the concept for the same day. Preserve review feedback when authorized. Only after written approval may linkedin-graphic-designer produce artwork. Present copy with art for separate final approval. Never publish.
+Stop for **Approve / Edit / Remix / Reject**. Approve locks the copy. Edit preserves the author's exact replacement. Only explicit copy approval locks that version. Refresh the voice evidence on approval and before the next draft. Remix changes the argument, structure or emphasis. Reject replaces the concept for the same day. Preserve review feedback when authorized. Only after written approval may linkedin-graphic-designer produce artwork. Present copy with art for separate final approval. Never publish.
 
 ## Scope and license
 
