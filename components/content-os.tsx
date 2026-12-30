@@ -78,7 +78,7 @@ export function ContentOS({ view }: { view: View }) {
     try {
       const updated = await api<ContentItem>(`/api/content/${action}`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fileId: item.fileId, expectedUpdatedAt: item.updatedAt, reason })
+        body: JSON.stringify({ fileId: item.fileId, expectedUpdatedAt: item.updatedAt, expectedPost: item.finalPost, reason })
       });
       updateCanonical(updated);
       setModal(null);

@@ -23,9 +23,12 @@ export async function mutate(request: Request, action: "updatePost" | "approvePo
   const expectedUpdatedAt = requiredString(body, "expectedUpdatedAt", 256);
   const current = normalizeItem(await callConnector("file", { params: { id: fileId, fileId } }));
   if (!current) throw new ConnectorError("The Drive file could not be read before updating it.", 502, "MALFORMED_RESPONSE");
-  if (current.updatedAt !== expectedUpdatedAt || current.updatedAt === new Date(0).toISOString())
+  if (current.fileId !== fileId || current.updatedAt !== expectedUpdatedAt || current.updatedAt === new Date(0).toISOString())
     throw new ConnectorError("Draft changed. Refresh before continuing.",409,"CONFLICT");
-  if (action === "approvePost" && (current.status !== "Ready for Review" || !current.finalPost.trim() || current.finalPost.length>3000))
+  if (current.status === "Approved" || current.status === "Published")
+    throw new ConnectorError("This version is locked. Start a separate revision.", 409, "LOCKED_COPY");
+  if (action === "approvePost" && (current.status !== "Ready for Review" || !current.finalPost.trim() ||
+      current.finalPost.length > 3000 || body.expectedPost !== current.finalPost))
     throw new ConnectorError("Check this draft before approving.",409,"NOT_READY");
   const outgoing: Record<string, unknown> = {
     fileId,
@@ -38,5 +41,11 @@ export async function mutate(request: Request, action: "updatePost" | "approvePo
   await callConnector(action, { method: "POST", body: outgoing, retry: false });
   const canonical = normalizeItem(await callConnector("file", { params: { id: fileId, fileId } }));
   if (!canonical) throw new ConnectorError("The updated Drive file could not be re-read.", 502, "MALFORMED_RESPONSE");
+  const expectedStatus = action === "approvePost" ? "Approved" : action === "rejectPost" ? "Rejected" : "Ready for Review";
+  const expectedPost = action === "updatePost" ? outgoing.finalPost : current.finalPost;
+  if (canonical.fileId !== fileId || contentIdFor(canonical) !== contentIdFor(current) ||
+      canonical.status !== expectedStatus || canonical.finalPost !== expectedPost ||
+      canonical.updatedAt === new Date(0).toISOString())
+    throw new ConnectorError("Could not verify this version. Check the saved Drive copy before continuing.", 409, "UNVERIFIED_COPY");
   return success(canonical);
 }

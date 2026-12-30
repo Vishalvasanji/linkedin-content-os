@@ -23,7 +23,10 @@ export async function POST(request: Request) {
       throw new ConnectorError("Use the review form with one graphic up to 4 MB.",400,"INVALID_FORM");
 
     const form = await request.formData();
-    const fileId = form.get("fileId"), version = form.get("version"), text = form.get("text");
+    const fileId = form.get("fileId"), version = form.get("version"), rawText = form.get("text");
+    // Browser multipart encoding turns textarea LF into CRLF. Restore Drive's
+    // line endings before validating length, comparing or handing off text.
+    const text = typeof rawText === "string" ? rawText.replace(/\r\n?/g, "\n") : rawText;
     const graphic = form.get("graphic"), source = form.get("source");
     if (form.get("approval") !== "final" || typeof fileId !== "string" || !fileId || fileId.length>256 ||
         typeof version !== "string" || !version || version.startsWith("1970") || version.length>256 ||

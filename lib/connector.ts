@@ -200,6 +200,10 @@ function extractFinalPost(value: string): string {
   if (!value) return "";
   const body = value.replace(/\r/g, "");
   const section = body.match(/^(?:#{1,4}\s*)?(?:final (?:proposed )?(?:written |linkedin )?(?:post|copy)|linkedin (?:post|copy)|post copy)(?:\s*[:—–-][^\n]*)?[ \t]*\n([\s\S]*)$/im);
+  // Daily packages have an explicit end marker. A sentence beginning with
+  // “Research” or “Media” in the body must survive approval intact.
+  if (section && /^Final LinkedIn Post[ \t]*$/im.test(body) && /^Review Notes[ \t]*$/im.test(section[1]))
+    return section[1].split(/^Review Notes[ \t]*$/im)[0].trim();
   if (section) return section[1].split(/\n\s*(?:#{1,4}\s*)?(?:selected developments|media\b|graphic concept|agent[’']?s? notes|source[s]?\b|research\b|visual concept|supporting evidence|project fact sheet|self.review|review notes|character count|similarity check)/i)[0].trim();
   if (/^(?:content id|proposed publication|status|primary pillar)\s*:/im.test(body) || /^.+gate 1 review package/im.test(body)) return "";
   return body.trim();

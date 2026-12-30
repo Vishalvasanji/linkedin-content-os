@@ -91,7 +91,7 @@ function render(){
  const pkg=i.local?'<small>This device only</small>':'<a class="link" href="'+esc(i.reviewPackageUrl)+'" target="_blank" rel="noopener noreferrer">'+icon('file')+'Review notes</a>';
  if(editing){
  content='<textarea id="editor" aria-label="LinkedIn post text" placeholder="Write or paste your LinkedIn post…" rows="12"></textarea><div class="row">'+pkg+'<small id="count"></small></div>';
- note=i.local?'Saved in this browser only.':'Saving updates your Drive draft. Approval is separate.';
+ note=i.local?'Saved in this browser only. Device drafts stay out of automatic style learning.':'Saving updates your Drive draft. Approval is separate.';
  tools=button('cancel','Cancel','subtle')+button('save','Save draft','primary');
  }else{
  content='<div class="copy">'+esc(t||'No standalone LinkedIn copy found. Open the review notes to check this draft.')+'</div><div class="row">'+pkg+'<small>'+t.length.toLocaleString('en-US')+' characters</small></div>';
@@ -117,7 +117,7 @@ function render(){
  if(navigator.share)tools+='<a class="link" href="https://publish.buffer.com/" target="_blank" rel="noreferrer">Open Buffer</a>';if(!navigator.share)note='Copy the approved text, then open Buffer to paste it and schedule. Attach your graphic there if needed.';
  }
  }else{
- note='Approve the words first. You can add a graphic before the final check.';
+ note=i.local?'Device drafts stay out of automatic style learning.':'Edit as often as you like before approving. Approval locks this wording.';
  tools=button('pass','Pass','subtle')+button('edit','Edit','','edit')+button('approve','Approve copy','primary','check')
  }}
  $('detail').innerHTML='<article class="card"><div class="paper"><div class="row"><div class="by"><span class="avatar">VV</span><div><b>Vishal Vasanji</b><small>LinkedIn · '+(editing?'Editing':'Post preview')+'</small></div></div><span class="pill '+(isApproved?'done':'')+'">'+(receipt(i)?(receipt(i)==='pending'?'Check Buffer':'Sent to Buffer'):final?'Final approval':isApproved?'Copy approved':passed?'Passed':editing?'Draft':'In review')+'</span></div>'+content+'</div><div class="foot"><p class="note">'+note+'</p><div class="actions">'+tools+'</div></div></article>';
@@ -141,9 +141,11 @@ async function write(action){
  const local=localPosts(),original=local.find(x=>x.fileId===current.fileId);
  if((original?.updatedAt||'')!==current.updatedAt)throw Error('Another tab changed this draft. Refresh before continuing.');
  result={...current,status:target,updatedAt:new Date().toISOString(),finalPost:t};
+ if(!original)result.originalDraft=current.finalPost||t;
+ if(action==='approve')result.approvedCopy=t;
  localStorage.setItem(localKey,JSON.stringify([result,...local.filter(x=>x.fileId!==current.fileId)]))
  }else{
- result=await api('content/'+action,{fileId:current.fileId,expectedUpdatedAt:current.updatedAt,...(action==='update'?{finalPost:t}:{}),...(action==='reject'?{reason:'Passed during review'}:{})});
+ result=await api('content/'+action,{fileId:current.fileId,expectedUpdatedAt:current.updatedAt,...(action==='update'?{finalPost:t}:action==='approve'?{expectedPost:t}:{}),...(action==='reject'?{reason:'Passed during review'}:{})});
  if(result.fileId!==current.fileId||result.status!==target||result.finalPost!==t)throw Error('The saved version could not be confirmed. Check the Drive document before continuing.')
  }
  active=result;editing=false;replaceItem(result);page=status(result);syncList();render();
