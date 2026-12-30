@@ -7,7 +7,9 @@ const DAY_CODES: Record<ContentItem["day"], string> = {
   Tuesday: "TUE",
   Wednesday: "WED",
   Thursday: "THU",
-  Friday: "FRI"
+  Friday: "FRI",
+  Saturday: "SAT",
+  Sunday: "SUN"
 };
 
 export function contentIdFor(item: Pick<ContentItem, "id" | "fileId" | "week" | "day">): string {

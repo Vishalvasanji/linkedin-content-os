@@ -1,6 +1,6 @@
 ---
 name: linkedin-post-writer
-description: "Write or revise a LinkedIn post for Vishal on youth sports, housing development or affordable housing. Use the Content Strategist for open topic selection."
+description: "Write or revise a LinkedIn post for Vishal on youth sports, housing development, affordable housing or AI. Use the Content Strategist for open topic selection."
 ---
 
 # Post Writer
@@ -9,9 +9,9 @@ description: "Write or revise a LinkedIn post for Vishal on youth sports, housin
 
 For a new post without a fixed topic, run [Content Strategist](../linkedin-content-strategist/SKILL.md) first unless a current Strategy brief has already been provided. For a batch, select separately for each requested slot while tracking prior choices. Respect explicit subjects, existing drafts and edits. Never silently replace a missing or held discussion with an invented trend.
 
-Accept the single winning Strategy brief as the assignment. Carry forward its audience, decision, evidence, original angle and coverage gaps. Use the chosen topic even when the weekday suggests a different pillar. Do not rerank in the writer. If the lead fails verification, return to the next eligible candidate from the same ranking. Stop if none qualify. Preserve LinkedIn and Reddit findings separately, including disagreement and missing coverage. A Reddit discussion can inspire an original LinkedIn post. Never imply a LinkedIn consensus from Reddit, adopt anecdotes as first-person experience or identify Reddit users. Keep all scores, social sources and coverage notes in the private review unless the author asks for attribution.
+Accept the single winning Strategy brief as the assignment. Carry forward its audience, decision, evidence, original angle and coverage gaps. Every calendar date is open to all four pillars. Ignore older day-specific calendars and themes. Do not rerank in the writer. If the lead fails verification, return to the next eligible candidate from the same ranking. If none qualify on a daily run, use the strategist's separately labeled editorial fallback. Preserve LinkedIn and Reddit findings separately, including disagreement and missing coverage. A Reddit discussion can inspire an original LinkedIn post. Never imply a LinkedIn consensus from Reddit, adopt anecdotes as first-person experience or identify Reddit users. Keep all scores, social sources and coverage notes in the private review unless the author asks for attribution.
 
-Read the latest available Content Generation Guide, Content Pillars, Content Brain, Master Content Index and relevant approved and rejected examples. Use local exports if provided. If sources are unavailable name the missing checks and work provisionally. Ask for essential missing facts only. Start with one requested post or the next publishing day. A batch requires explicit direction. Do not proceed to media at this stage.
+Read the latest available Content Generation Guide, Content Pillars, Content Brain, Master Content Index and relevant approved and rejected examples. Use local exports if provided. If sources are unavailable name the missing checks and work provisionally. Ask for essential missing facts only. For the daily workflow, prepare one draft for the current date in America/Chicago, including weekends. Use the same date's existing package on retries and preserve human edits and approvals. A batch requires explicit direction. Do not proceed to media at this stage.
 
 ## Step 2. Research and plan
 
@@ -38,13 +38,13 @@ Run linkedin-voice-builder before composing each new post, edit or remix. Refres
 For a series, make each hook understandable without earlier parts. Lead with the outcome and a specific number only when the source supports it.
 Write in US English. Use short paragraphs. No calls for comments, filler, pressure to share or automatic hashtags. Reserve first-person accounts for documented experience. Keep private sources out of public text.
 
-Use these formats as defaults. Keep the requested or strategist-selected topic even if it differs from the day's default. For AI use an operator POV, a worked example, a tool comparison or a lesson from a documented experiment on any day. For youth sports use a parent POV, a sourced explainer, a carousel or a sideline observation on any requested day. Never apply a deal checklist to sports. For a general housing project adapt the spotlight to verified scope, stage, cost and execution without assuming tax credits. Use the LIHTC checklist only for an affordable housing spotlight.
+Write one standalone text post. Let the topic determine the structure, length and opening. For example, work through a decision, explain a tradeoff, share a documented observation or walk the reader through a calculation. Use one clear takeaway. Avoid forcing any day into a roundup, spotlight, carousel or recurring column.
 
-- Monday — Housing News Roundup. Lead with the connecting implication. For three to five verified developments give the event, affected party and practical consequence. Close with the common signal. Hold if fewer qualify.
-- Tuesday — Thoughtful POV. State one decision rule. Explain the tradeoff using a concrete example and end with how it changes the decision. Aim for 800-1,000 characters and six to nine short paragraphs.
-- Wednesday — Deal Spotlight. Highlight a recent LIHTC project, prioritizing Louisiana, then the Southeast. Name the project, city, state, developer, stage, units, total development cost, cost per unit and population served. Give one or two sentences each on the work and the documented community need. Credit collaborators. No implied involvement. Keep the tone positive.
-- Thursday — Educational carousel, if requested. Draft a caption and numbered slide copy only. Open with a decision, explain one mechanism, show a clearly labeled example and finish with a practical takeaway. Keep video paused. Do not change a calendar.
-- Friday — Operator's Notebook or youth sports observation. Start with one specific constraint from real work or verified observation. Explain how it affects a decision. End with a useful principle or genuine uncertainty. Do not invent meetings or decisions.
+Only when explicitly requested, use these specialized formats.
+
+- A housing roundup needs three to five verified developments and a common implication. Identify who is affected and why it matters. Hold if fewer qualify.
+- A project spotlight should verify scope, stage, partners, units, costs and local need. Attribute the work without implying involvement. For LIHTC, prioritize Louisiana then the Southeast, check total development cost per unit and population served.
+- For an educational carousel draft a caption and numbered slide copy only. Pause for copy approval before artwork. Video remains paused.
 
 ## Step 4. Review and iterate
 

@@ -20,3 +20,9 @@ describe("contentIdFor", () => {
     })).toBe("2026-W38-MON");
   });
 });
+
+it("assigns distinct weekend fallback IDs", () => {
+  const item = {id:"doc", fileId:"doc", week:"2026-W53"};
+  expect(contentIdFor({...item,day:"Saturday"})).toBe("2026-W53-SAT");
+  expect(contentIdFor({...item,day:"Sunday"})).toBe("2026-W53-SUN");
+});

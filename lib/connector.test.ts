@@ -30,3 +30,15 @@ it("extracts the proposed LinkedIn copy without editorial metadata", () => {
   const doc = {fileId:"doc",title:"2026-10-28 — Deal Spotlight",content:"Content ID: LINKEDIN-2026-10-28-WED\nStatus: Ready for Review (NOT approved)\nFINAL PROPOSED LINKEDIN COPY — GATE 1\n\nText here.\n\nPROJECT FACT SHEET\nInternal only"};
   expect(normalizeItem(doc)).toMatchObject({id:"LINKEDIN-2026-10-28-WED",day:"Wednesday",finalPost:"Text here."});
 });
+
+it("loads weekend review packages without weekday themes or internal notes", () => {
+  const content = "Status: Ready for Review\nFinal LinkedIn Post\n\nDraft copy.\n\nReview Notes\nPrivate sources";
+  const weekend = normalizeList({items: [
+    { fileId:"sat", title:"2027-01-02 — AI — Gate 1 Review", content },
+    { fileId:"sun", title:"2027-01-03 — Friday costs — Gate 1 Review", content }
+  ]});
+  expect(weekend).toMatchObject([
+    {day:"Saturday", week:"2026-W53", finalPost:"Draft copy."},
+    {day:"Sunday", week:"2026-W53", finalPost:"Draft copy."}
+  ]);
+});

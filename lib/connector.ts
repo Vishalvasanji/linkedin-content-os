@@ -3,7 +3,7 @@ import type { ConnectorStatus, ContentItem, ContentStatus, Weekday } from "./typ
 
 const MASTER_CONTENT_INDEX_ID = "17PkSdromqJ9CMwBsKt-W6xGXyqi4yDQmNa5acCaQQzM";
 const MASTER_CONTENT_INDEX_SHEET = "Content Index";
-const ALLOWED_DAYS = new Set<Weekday>(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]);
+const ALLOWED_DAYS = new Set<Weekday>(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]);
 const ALLOWED_STATUSES = new Set<ContentStatus>([
   "Not Started", "Generating", "Needs Recording", "Ready for Review", "Approved", "Rejected", "Published"
 ]);
@@ -119,7 +119,7 @@ export function normalizeItem(payload: unknown): ContentItem | null {
   const dateHint = normalizeDate(textValue(nested.plannedDate, nested.publicationDate, nested.publication_date, nested.date, dateFromTitle(title)));
   const fromDate = /^\d{4}-\d{2}-\d{2}$/.test(dateHint)
     ? ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][new Date(dateHint+"T12:00:00Z").getUTCDay()] : "";
-  const day = titleCase(textValue(nested.day, dayFromTitle(title), fromDate)) as Weekday;
+  const day = titleCase(textValue(fromDate, nested.day, dayFromTitle(title))) as Weekday;
   const content = textValue(nested.finalPost, nested.final_post, nested.body, nested.content, nested.documentText, nested.text, nested.preview);
   const status = titleCase(textValue(nested.status, statusFromContent(content), "Not Started").split(/\s+[—–-]\s+/)[0].trim()) as ContentStatus;
   if (!id || !fileId || !ALLOWED_DAYS.has(day) || !ALLOWED_STATUSES.has(status)) return null;
@@ -178,7 +178,7 @@ function folderCount(...values: unknown[]): number {
 function titleCase(value: string): string {
   return value.toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase()).replace("For Review", "for Review");
 }
-function dayFromTitle(title: string): string { return title.match(/Monday|Tuesday|Wednesday|Thursday|Friday/i)?.[0] ?? ""; }
+function dayFromTitle(title: string): string { return title.match(/Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday/i)?.[0] ?? ""; }
 function dateFromTitle(title: string): string { return title.match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? ""; }
 function statusFromContent(content: string): string {
   const value = content.match(/(?:^|\n)\s*Status:\s*([^\n]+)/i)?.[1]?.replace(/\([^)]*\)/g, "").trim() ?? "";
@@ -186,7 +186,7 @@ function statusFromContent(content: string): string {
   return ALLOWED_STATUSES.has(status) ? status : "";
 }
 function categoryFromTitle(title: string): string {
-  const match = title.match(/(?:Monday|Tuesday|Wednesday|Thursday|Friday)\s+(.+?)\s+(?:Review Package)?$/i);
+  const match = title.match(/(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+(.+?)\s+(?:Review Package)?$/i);
   return match?.[1]?.replace(/^[-—]\s*/, "").replace(/\s+[-—]\s*$/, "") ?? "";
 }
 function normalizeDate(value: string): string {

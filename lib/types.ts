@@ -9,7 +9,7 @@ export const STATUSES = [
 ] as const;
 
 export type ContentStatus = (typeof STATUSES)[number];
-export type Weekday = "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday";
+export type Weekday = "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | "Sunday";
 
 export interface ContentItem {
   id: string;

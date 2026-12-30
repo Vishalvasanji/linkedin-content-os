@@ -125,10 +125,10 @@ function WeekView({ items, week, onEdit, onReject, onApprove, busyId }: {
   onApprove: (item: ContentItem) => void; busyId: string;
 }) {
   return <section aria-labelledby="week-heading">
-    <div className="section-heading"><div><h2 id="week-heading">Publishing week</h2><p>{formatDate(week.dates.Monday)} — {formatDate(week.dates.Friday)}</p></div><span className="week-code">{week.week}</span></div>
-    <div className="week-grid">{WORKFLOW.map(({ day, category }) => {
+    <div className="section-heading"><div><h2 id="week-heading">Publishing week</h2><p>{formatDate(week.dates.Monday)} — {formatDate(week.dates.Sunday)}</p></div><span className="week-code">{week.week}</span></div>
+    <div className="week-grid">{WORKFLOW.map((day) => {
       const item = items.find((candidate) => candidate.day === day && candidate.week === week.week);
-      return <DayCard key={day} day={day} category={category} plannedDate={week.dates[day]} item={item} onEdit={onEdit} onReject={onReject} onApprove={onApprove} busy={Boolean(item && busyId === item.id)} />;
+      return <DayCard key={day} day={day} category={item?.category || item?.title || "Daily post"} plannedDate={week.dates[day]} item={item} onEdit={onEdit} onReject={onReject} onApprove={onApprove} busy={Boolean(item && busyId === item.id)} />;
     })}</div>
   </section>;
 }
@@ -140,7 +140,7 @@ function DayCard({ day, category, plannedDate, item, onEdit, onReject, onApprove
   const status = item?.status ?? "Not Started";
   const actionable = item && status === "Ready for Review";
   return <article className={`day-card ${status === "Approved" ? "approved-card" : ""}`}>
-    <div className="card-top"><div><p className="day">{day}</p><h3>{item?.category || category}</h3></div><Status status={status} /></div>
+    <div className="card-top"><div><p className="day">{day}</p><h3>{category}</h3></div><Status status={status} /></div>
     <p className="planned">Planned {formatDate(item?.plannedDate || plannedDate)}</p>
     <div className="preview"><span>Final post</span><p>{item?.finalPost || "No review package has been created in Google Drive."}</p></div>
     <div className="metadata">
