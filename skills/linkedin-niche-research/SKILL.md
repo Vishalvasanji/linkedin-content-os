@@ -7,7 +7,9 @@ description: "Research LinkedIn topics across youth sports, residential developm
 
 ## Step 1. Define the window and the reader
 
-Read the Content Pillars and relevant rows of the Master Content Index, or supplied local exports. For Monday use the previous completed Monday-Sunday in America/Chicago unless a different period is requested. For a deal spotlight use the most recent verifiable milestone. Accept older sources as background and label their dates. Identify the audience and the decision affected.
+When a Strategy brief or finalist list is present, verify the underlying facts for the proposed decision. Keep the LinkedIn evidence separate from fact sources. Report any contradiction or gap to the strategist. Apply the Monday or Wednesday checks below only when the selected format is a roundup or deal spotlight respectively.
+
+Read the Content Pillars and relevant rows of the Master Content Index, or supplied local exports. For a Monday roundup use the previous completed Monday-Sunday in America/Chicago unless a different period is requested. For a deal spotlight use the most recent verifiable milestone. Accept older sources as background and label their dates. Identify the audience and the decision affected.
 
 ## Step 2. Verify dates and sources
 
@@ -27,11 +29,11 @@ Select evidence by topic.
 Collect a broad pool of verified, in-window items. Group related items into themes. Each theme may combine social discussion and news coverage.
 Merge coverage of one event. Track the decision, evidence and takeaway against recent and pending posts. A new headline alone does not qualify. When the index is missing, flag the comparison as pending.
 
-For Monday, rate each eligible story 1-5 on relevance, timeliness, impact on a decision and strength of supported interpretation. Multiply the four. Favor a concrete effect on costs, feasibility, execution or residents over attention online. For other topic searches replace impact with originality. Keep scores private unless requested.
+For a Monday roundup, rate each eligible story 1-5 on relevance, timeliness, impact on a decision and strength of supported interpretation. Multiply the four. Favor a concrete effect on costs, feasibility, execution or residents over attention online. For other topic searches replace impact with originality. Keep scores private unless requested.
 
 ## Step 4. Output
 
-Return the date window, one connecting insight, then a compact table of event, date, primary link or document page, verified fact, affected reader, consequence and proposed angle. Record excluded major stories and reasons. For Monday select three to five. If only two qualify, return a limited research brief and flag the shortfall. Never pad the roundup. For a Wednesday LIHTC spotlight identify one project and list the unit count, scope, development cost, stage, partners and documented local need. Hand evidence to linkedin-claims-verifier.
+Return the date window, one connecting insight, then a compact table of event, date, primary link or document page, verified fact, affected reader, consequence and proposed angle. Record excluded major stories and reasons. For a Monday roundup select three to five. If only two qualify, return a limited research brief and flag the shortfall. Never pad the roundup. For a Wednesday LIHTC spotlight identify one project and list the unit count, scope, development cost, stage, partners and documented local need. Hand evidence to linkedin-claims-verifier.
 
 Include a short coverage note naming which feeds or indexed searches were actually used, the date window and any inaccessible sources.
 
