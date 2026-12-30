@@ -1,5 +1,5 @@
-import { ContentOS } from "@/components/content-os";
+import { redirect } from "next/navigation";
 
 export default function HomePage() {
-  return <ContentOS view="week" />;
+  redirect("/review.html");
 }

@@ -11,7 +11,7 @@ type View = "week" | "approved" | "library" | "settings";
 type Modal = { type: "edit" | "reject"; item: ContentItem } | null;
 
 const NAV: Array<{ view: View; href: string; label: string }> = [
-  { view: "week", href: "/", label: "This Week" },
+  { view: "week", href: "/week", label: "This Week" },
   { view: "approved", href: "/approved", label: "Approved" },
   { view: "library", href: "/library", label: "Content Library" },
   { view: "settings", href: "/settings", label: "Settings" }

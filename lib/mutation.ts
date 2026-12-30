@@ -15,11 +15,16 @@ export function contentIdFor(item: Pick<ContentItem, "id" | "fileId" | "week" | 
 }
 
 export async function mutate(request: Request, action: "updatePost" | "approvePost" | "rejectPost") {
+  if (request.headers.get("origin") !== new URL(request.url).origin) throw new ConnectorError("Open the review page before editing.", 403, "INVALID_ORIGIN");
   const body = await readJson(request);
   const fileId = requiredString(body, "fileId", 256);
   const expectedUpdatedAt = requiredString(body, "expectedUpdatedAt", 256);
   const current = normalizeItem(await callConnector("file", { params: { id: fileId, fileId } }));
   if (!current) throw new ConnectorError("The Drive file could not be read before updating it.", 502, "MALFORMED_RESPONSE");
+  if (current.updatedAt !== expectedUpdatedAt || current.updatedAt === new Date(0).toISOString())
+    throw new ConnectorError("Draft changed. Refresh before continuing.",409,"CONFLICT");
+  if (action === "approvePost" && (current.status !== "Ready for Review" || !current.finalPost.trim() || current.finalPost.length>3000))
+    throw new ConnectorError("Check this draft before approving.",409,"NOT_READY");
   const outgoing: Record<string, unknown> = {
     fileId,
     id: fileId,
