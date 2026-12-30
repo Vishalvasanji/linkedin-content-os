@@ -4,7 +4,7 @@ export const WORKFLOW: ReadonlyArray<{ day: Weekday; category: string }> = [
   { day: "Monday", category: "Housing News Roundup" },
   { day: "Tuesday", category: "Thoughtful Insight / POV" },
   { day: "Wednesday", category: "Deal Spotlight" },
-  { day: "Thursday", category: "Short-Form Video" },
+  { day: "Thursday", category: "Educational Carousel" },
   { day: "Friday", category: "Operator’s Notebook" }
 ];
 

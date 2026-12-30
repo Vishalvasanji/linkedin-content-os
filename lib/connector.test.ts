@@ -16,3 +16,12 @@ describe("connector normalization", () => {
     expect(normalizeStatus({ success: true, connected: true, syncedAt: "2026-09-14T10:00:00.000Z", folders: { contentBrain: { itemCount: 8 }, workingAssets: { itemCount: 1 }, video: { itemCount: 2 }, published: { itemCount: 3 } } })).toEqual({ healthy: true, lastSync: "2026-09-14T10:00:00.000Z", counts: { contentBrain: 8, workingAssets: 1, video: 2, published: 3 }, message: "" });
   });
 });
+
+it("reads dated editorial packages without publishing internal notes", () => {
+  const item = normalizeItem({fileId:"doc", title:"2026-10-30 — Operator's Notebook — Gate 1 Review",
+    content:"STATUS: READY FOR REVIEW — written copy only\nFINAL WRITTEN POST — GATE 1\n\nCopy.\n\nMEDIA CONCEPT — DIRECTION ONLY\nPrivate notes"});
+  expect(item).toMatchObject({day:"Friday",status:"Ready for Review", finalPost:"Copy."});
+});
+it("holds a package with no recognizable copy section", () => {
+  expect(normalizeItem({fileId:"doc",title:"2026-10-30 — Test",content:"Content ID: 123\nAgent notes"})?.finalPost).toBe("");
+});

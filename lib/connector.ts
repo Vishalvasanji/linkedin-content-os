@@ -116,11 +116,14 @@ export function normalizeItem(payload: unknown): ContentItem | null {
   const isDriveFile = /application\/vnd\.google-apps\./i.test(textValue(nested.mimeType, nested.mime_type)) || /https:\/\/(?:docs|drive)\.google\.com\//i.test(url);
   const fileId = explicitFileId || (isDriveFile ? listedId : "");
   const id = textValue(nested.contentId, nested.content_id, listedId, fileId);
-  const day = titleCase(textValue(nested.day, dayFromTitle(title))) as Weekday;
-  const content = textValue(nested.finalPost, nested.final_post, nested.body, nested.preview, nested.content, nested.documentText, nested.text);
-  const status = titleCase(textValue(nested.status, statusFromContent(content), "Not Started")) as ContentStatus;
+  const dateHint = normalizeDate(textValue(nested.plannedDate, nested.publicationDate, nested.publication_date, nested.date, dateFromTitle(title)));
+  const fromDate = /^\d{4}-\d{2}-\d{2}$/.test(dateHint)
+    ? ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][new Date(dateHint+"T12:00:00Z").getUTCDay()] : "";
+  const day = titleCase(textValue(nested.day, dayFromTitle(title), fromDate)) as Weekday;
+  const content = textValue(nested.finalPost, nested.final_post, nested.body, nested.content, nested.documentText, nested.text, nested.preview);
+  const status = titleCase(textValue(nested.status, statusFromContent(content), "Not Started").split(/\s+[—–-]\s+/)[0].trim()) as ContentStatus;
   if (!id || !fileId || !ALLOWED_DAYS.has(day) || !ALLOWED_STATUSES.has(status)) return null;
-  const plannedDate = normalizeDate(textValue(nested.plannedDate, nested.publicationDate, nested.publication_date, nested.date, dateFromTitle(title)));
+  const plannedDate = dateHint;
   return {
     id,
     fileId,
@@ -179,7 +182,7 @@ function dayFromTitle(title: string): string { return title.match(/Monday|Tuesda
 function dateFromTitle(title: string): string { return title.match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? ""; }
 function statusFromContent(content: string): string {
   const value = content.match(/(?:^|\n)\s*Status:\s*([^\n]+)/i)?.[1]?.replace(/\([^)]*\)/g, "").trim() ?? "";
-  const status = titleCase(value) as ContentStatus;
+  const status = titleCase(value.split(/\s+[—–-]\s+/)[0].trim()) as ContentStatus;
   return ALLOWED_STATUSES.has(status) ? status : "";
 }
 function categoryFromTitle(title: string): string {
@@ -196,7 +199,11 @@ function normalizeDate(value: string): string {
 function extractFinalPost(value: string): string {
   if (!value) return "";
   const match = value.match(/Final LinkedIn Post\s*\n([\s\S]*?)(?:\n\s*Selected Developments|\n\s*Media\s*\n|\n\s*Agent Notes|$)/i);
-  return (match?.[1] ?? value).trim();
+  const body = value.replace(/\r/g, "");
+  const section = body.match(/^(?:#{1,4}\s*)?(?:final (?:written |linkedin )?post|linkedin (?:post|copy)|post copy)(?:\s*[:—–-][^\n]*)?[ \t]*\n([\s\S]*)$/im);
+  if (section) return section[1].split(/\n\s*(?:#{1,4}\s*)?(?:selected developments|media\b|graphic concept|agent[’']?s? notes|source[s]?\b|research\b|visual concept|supporting evidence|project fact sheet|self.review|review notes|character count|similarity check)/i)[0].trim();
+  if (/^(?:content id|proposed publication|status|primary pillar)\s*:/im.test(body) || /^.+gate 1 review package/im.test(body)) return "";
+  return (match?.[1] ?? body).trim();
 }
 function weekFromDate(value: string): string {
   const [year, month, day] = value.split("-").map(Number);
