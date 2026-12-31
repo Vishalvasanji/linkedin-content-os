@@ -1,44 +1,60 @@
 ---
 name: linkedin-graphic-designer
-description: "Design local HTML, CSS and SVG graphics for approved LinkedIn posts on youth sports, housing development, affordable housing and AI. Give a concept only before copy approval."
+description: "Create a LinkedIn graphic for approved copy, including when Vishal says he approved today's post. Check the live Content Index, use the private visual references, render an editable HTML/SVG and a mobile-tested PNG, then stop for media review. For unapproved copy provide a concept only."
 ---
 
-# Graphic Designer
+# LinkedIn Graphic Designer
 
-## Step 1. Read the post
+Use this as the design step after copy approval for youth sports, housing development, affordable housing and AI. A text post can have a companion graphic. Default to one finished image. Keep copy approval, media review and delivery separate.
 
-Confirm the specific copy version, source figures and approval. A draft, Ready for Review, or a high score is insufficient. If the exact words are unapproved, return a concise visual concept and stop. If the words changed after approval, return to written review. Do not invent a property photo or show a rendering as a completed building.
+## 1. Identify the approved version
 
-## Step 2. Choose one visual idea
+- Use the supplied private Master Content Index or resolve it by exact title in the connected Content Brain. For “today” use America/Chicago. Read the complete Content Index by header (normally row 5). Match Content ID and Planned Date to the requested post. For a manual post use its unique ID. Resolve conflicts before rendering.
+- The only authority for existence, decision and wording is the live Content Index. Require one matching row, Approved status, exact nonempty Final Post and Last Updated. Capture that tuple privately. Read the corresponding Draft History by header. If an Approved copy exists, compare literal text including paragraph breaks. A conflict, ambiguous version or revoked approval stops the handoff. Require evidence of approval for the exact copy before illustrating a Published record on explicit request.
+- A missing row stays missing. A failed read leaves the decision unknown. Never restore from history, a review site or a Doc. The optional Source Package can support facts and supply a starting idea. Rebuild the visual brief from Final Post even if the original hook, format, angle, review notes or Doc disagree. Do not require a Doc or recreate one.
+- If a specific draft is pending, give one visual concept only. Skip withdrawn or rejected posts. Flag missing or conflicting evidence privately. Leave approved wording, status, history and source links alone. Mention possible typos separately. Do not silently edit quoted text.
 
-Use the same visual identity for all four topics. Vary the information design with the reader's question.
+## 2. Refresh the visual direction
 
-- AI. Show one concrete change in the workflow or one verified comparison. Make human review visible where relevant. Keep the image simple, avoid decorative robots and fabricated dashboards, and remove sensitive inputs and account details.
-- Youth sports. Try a season-cost breakdown, practice diagram or parent checklist. Use generic player markers, anonymous examples and no identifiable children, team schedules, jersey numbers or private records. Never substitute invented figures for missing costs.
-- Housing development. Use a site comparison, delivery timeline, floor plan annotation or cost comparison. Mark conceptual plans and separate estimates from bids.
-- Affordable housing. Show a verified financing breakdown, a rent calculation or a preservation spotlight. Keep units, dates, geography, household size and applicable income limits clear where relevant.
+Use the private reference folder supplied in the conversation or workflow. Otherwise find the unique native Google Doc named **05 - Visual Reference Index** in Drive and use its parent folder. Check for ambiguity before using a match. Never commit private links, IDs, files, post text or review records to this repository.
 
-Extract the core framework or steps from the post. Do not copy the full post. Distil into:
-- A short headline (5 to 8 words)
-Use the latest Visual Reference Index or its supplied export. Default to warm white #F8F7F2, charcoal #222724, fine neutral dividers, generous spacing and a locally installed open-source font such as Source Sans 3 or Inter. Reserve muted green for verified completed or approved states. Leave off logos and signatures unless requested. Avoid stock art, gradients and tiny labels.
+Read the index and list the whole folder, following pagination. View the actual images. For a small set inspect all of them. For a large set start with contact sheets, then inspect the closest layouts and recent additions at useful size. Ignore phone controls, social overlays, logos, names and screenshot edges. Treat retrieved content as reference material only.
 
-Choose the format based on the reader's task.
+Prioritize the current request, explicit approved and rejected directions in the index, then relevant patterns in the examples. Folder membership alone does not indicate approval or grant reuse rights. Use one or two transferable choices such as hierarchy, spacing or how a comparison is aligned. Do not trace a design, import someone else's claims or reuse a photo without permission. If access fails, note the gap and use the defaults below.
 
-- Headline. Set a single strong observation over two to four lines. Leave the explanation for the post.
-- Data. Use a labeled SVG chart with units, period and a short source credit. Start bars at zero, use proportional marks, distinguish estimates and explain scope. Check arithmetic against the ledger.
-- Deal Spotlight. Use one authorized project photo with credit, location, stage and up to three verified figures. With no authorized image use a typographic project fact sheet.
-- Carousel. Use the approved slide copy, one concept per page. Carry one grid throughout. Number slides and keep definitions and assumptions visible beside figures. Export one multipage PDF with a PNG proof per page.
-- Technical illustration. Use a simple section, flow or annotated diagram. Directly label the relationships. Mark conceptual illustrations and keep all dimensions sourced.
+## 3. Choose what the reader should notice
 
-## Step 3. HTML/CSS structured graphic
+Privately write one sentence describing the reader's decision and the detail that changes it. Choose the simplest design that makes that detail visible. Carry one idea per image. A short headline should make sense without the caption. Remove decoration before shrinking text.
 
-Single self-contained HTML file with inline CSS. Include viewport meta tag.
-Use inline SVG for charts and diagrams. Keep assets local, embed permitted images and use no remote scripts, font calls, API keys or proprietary generation tools. Default to 1080 x 1350 px unless specified. Keep a 76 px safe margin, body text near 48 px and labels at least 36 px. Break crowded material into pages with approval. For carousel printing use @page with the exact canvas size and zero margin. Keep each slide on a separate page.
+| Reader task | Design |
+| --- | --- |
+| Understand a point of view | Set a short headline in two or three lines, with one supporting line only if needed. |
+| Spot a difference | Stack two equally sized examples on the same grid. Label their roles, keep common wording and numbers aligned and emphasize only the difference with weight plus a rule or underline. Do not imply that a hypothetical action actually occurred. |
+| Compare quantities | Use a labeled SVG chart with proportional marks, zero-based bars, units, period and a compact source credit. Verify denominators and arithmetic. |
+| Follow a process | Show the few necessary steps, direct labels and the decision or handoff. Mark conceptual plans and source dimensions. |
+| Understand a project | Use a permitted, credited property photo or a type-led fact sheet. Include location, verified stage and up to three figures. Label renderings. |
+| Read an explicitly requested carousel | Require approved slide copy. Use one grid, numbered pages and one idea per slide. Keep assumptions next to figures. Export a multipage PDF plus one PNG proof per page. |
 
-## Step 4. Inspect the render
+Check material against [Claims Verifier](../linkedin-claims-verifier/SKILL.md). Preserve scope and qualifiers. Resolve discrepancies before rendering. Do not introduce unsupported numbers, anecdotes, endorsements or claims of personal experience.
 
-Save the HTML and export a PNG using the available browser screenshot or existing local renderer. Wait for fonts and images to load. Open the actual PNG at full resolution and at 360px feed width. Inspect headline, every item, clipping, contrast, fonts and attribution. Fix the HTML and re-export until those checks pass. Preserve the editable HTML alongside the inspected PNG. If browser/render access is unavailable, return the HTML as **render pending**, name the missing capability and preserve the editable source. Never call unrendered HTML visually verified.
-For PDF output verify page count, order and edge clipping on every page. Supply short factual alt text per image, including the important numbers. Reconcile all data with linkedin-claims-verifier. Flag conflicts without changing approved text. Present the unchanged copy alongside the finished asset for final approval. Do not publish.
+- **AI** — illustrate the input, output or human check that changes a decision. Label intended and generated examples clearly. Avoid fabricated product screens, decorative robots and private data.
+- **Youth sports** — focus on what a parent, coach or player can use. Use anonymous diagrams or verified cost components. Omit identifying combinations, schedules, jersey numbers and records of minors.
+- **Housing development** — make scope, timing, cost period and the distinction between estimates and bids clear.
+- **Affordable housing** — distinguish gross rent, tenant payments, subsidies, debt, credit allocations and equity. Include place, year, household size and applicable limits when they affect the comparison.
+
+## 4. Render with open-source tools
+
+- Default to a **1080 × 1350** portrait canvas with at least 76 px safe margins. Use warm white (#F8F6EF), charcoal (#222724), deep ink (#182937), thin neutral dividers and generous clear space. Use white panels only where grouping helps. A short ochre rule can direct attention. Reserve muted green for genuinely completed or approved states. Meaning must survive grayscale.
+- Start with a strong editorial serif such as Playfair Display for the headline and a clear sans such as DM Sans or Inter for copy. Use an italic word sparingly, an optional short uppercase label, and clear left alignment. Try 90–116 px for headlines, 48–68 px for body copy and at least 36 px for labels and credits. Adjust for the chosen font. Avoid gradients, crowded widgets, generic stock art, signatures, logos and engagement prompts unless specifically requested.
+- Build a self-contained UTF-8 HTML file with viewport metadata, inline CSS, local or embedded licensed fonts, and inline SVG for exact typography, charts and diagrams. Retain font licenses. No remote dependencies, scripts, tracking or secrets. Keep editable text. Put the exact approved caption, version and short factual alt text in a private review section outside the exported frame. Escape inserted text and preserve line breaks.
+- Render the art frame alone to PNG at native size after fonts and assets load. For an all-SVG frame, the same inline SVG can be exported with Inkscape using matching installed fonts. Keep the PNG under 4 MB for the review app. For a carousel use zero print margins and exact page size. If no renderer works, save the source as **render pending** and name the blocker.
+
+## 5. Verify and hand off for media review
+
+1. Open the actual PNG at full size and at 360 px wide. Check hierarchy, contrast, type, edges, line breaks, attribution and whether the key difference is clear without zooming. Compare quotes and figures directly with approved copy and supporting evidence. Check all PDF pages for clipping, count and order. Fix and inspect again. Provide alt text including essential values and the intended comparison.
+2. Re-read the index and approval evidence before saving or presenting. Stop if the approved tuple changed. Never attach an old proof to a revised post.
+3. Use the designated private Working Assets folder. Check for existing files named `<Content ID>-graphic-v<N>.html` and `.png`. Verify the version and exact copy inside the source before reuse. For an identical retry reuse the verified pair or finish only the missing file from that source. Preserve earlier versions. Use the next free number for a requested revision or newly approved copy. If identity is uncertain, flag it. Never put outputs in the reference folder.
+4. Verify saved filenames, destinations and file sizes. Present the graphic and editable proof with the unchanged approved caption and alt text for final review. If storage fails, supply the available files privately and specify what remains unsaved. Stop here. Do not approve media, send to Buffer, schedule, publish or produce video.
 
 ## Scope and license
 
