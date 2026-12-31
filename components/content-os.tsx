@@ -91,7 +91,7 @@ export function ContentOS({ view }: { view: View }) {
         {notice && <div className="alert success" role="status">{notice}</div>}
         {loading ? <Loading /> : (
           <>
-            {view === "week" && <WeekView items={items} week={publishingWeek} onEdit={(item) => setModal({ type: "edit", item })} onReject={(item) => setModal({ type: "reject", item })} onApprove={(item) => void act(item, "approve")} busyId={busyId} />}
+            {view === "week" && <WeekView items={items} week={publishingWeek} onEdit={(item) => setModal({ type: "edit", item })} onReject={(item) => setModal({ type: "reject", item })} onApprove={(item) => {window.location.assign("/review.html#post="+encodeURIComponent(item.fileId));}} busyId={busyId} />}
             {view === "approved" && <ApprovedView items={items.filter((item) => item.status === "Approved")} />}
             {view === "library" && <LibraryView items={items} />}
             {view === "settings" && <SettingsView status={status} lastSync={lastSync} />}
@@ -132,7 +132,7 @@ function DayCard({ day, category, plannedDate, item, onEdit, onReject, onApprove
       <span>{item ? `Updated ${formatTime(item.lastUpdated || "")}` : "Awaiting source file"}</span>
     </div>
     {actionable && <div className="actions" aria-label={`${day} review actions`}>
-      <button onClick={() => onEdit(item)}>Edit</button><button onClick={() => onReject(item)}>Reject</button><button className="primary" onClick={() => onApprove(item)} disabled={busy}>{busy ? "Saving…" : "Approve"}</button>
+      <button onClick={() => onEdit(item)}>Edit</button><button onClick={() => onReject(item)}>Reject</button><button className="primary" onClick={() => onApprove(item)} disabled={busy}>{busy ? "Saving…" : "Review & approve"}</button>
     </div>}
   </article>;
 }

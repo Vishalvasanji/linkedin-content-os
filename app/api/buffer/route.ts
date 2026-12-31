@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { matchesMedia } from "@/lib/editorial";
 import { failure, success } from "@/lib/api";
 import { indexRead } from "@/lib/index-store";
 import { ConnectorError } from "@/lib/connector";
@@ -34,22 +36,25 @@ export async function POST(request: Request) {
         typeof text !== "string" || !text.trim() || text.length>3000 ||
         /^(status|content id|primary pillar|proposed publication|media concept|agent.?s? notes|final written post|review package|research, fact check|source links)\s*[:—-]/im.test(text) ||
         source!=="sheet" ||
-        (graphic!==null && (!(graphic instanceof File) || graphic.size<1 || graphic.size>4000000)) ||
-        form.getAll("graphic").length>1)
+        !(graphic instanceof File) || graphic.size<1 || graphic.size>4000000 ||
+        form.getAll("graphic").length!==1)
       throw new ConnectorError("Review and approve the complete post first.",400,"INVALID_DRAFT");
 
     if (inProgress.has(fileId)) throw new ConnectorError("A send is in progress.",409,"IN_PROGRESS");
     inProgress.add(fileId);
     try {
+      const digest=createHash("sha256").update(new Uint8Array(await graphic.arrayBuffer())).digest("hex");
       async function verifyApproval() {
         const current=await indexRead(String(fileId));
         if (current.status!=="Approved" || current.updatedAt!==version || current.finalPost!==text)
           throw new ConnectorError("Sheet copy changed. Refresh and check approval again.",409,"STALE_DRAFT");
+        if(!matchesMedia(current,digest,form.get("mediaReceipt")))
+          throw new ConnectorError("Review and approve this graphic first.",409,"MEDIA_REQUIRED");
       }
       await verifyApproval();
       const channel = await profile();
       await checkExisting(channel,text);
-      const asset = graphic ? await upload(graphic,channel.organizationId) : undefined;
+      const asset = await upload(graphic,channel.organizationId);
       await verifyApproval();
       return success(await createDraft(channel,text,asset),201);
     } finally { inProgress.delete(fileId); }

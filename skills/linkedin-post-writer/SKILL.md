@@ -46,11 +46,15 @@ Only when explicitly requested, use these specialized formats.
 - A project spotlight should verify scope, stage, partners, units, costs and local need. Attribute the work without implying involvement. For LIHTC, prioritize Louisiana then the Southeast, check total development cost per unit and population served.
 - For an educational carousel draft a caption and numbered slide copy only. Pause for copy approval before artwork. Video remains paused.
 
-## Step 4. Review and iterate
+## Step 4. Proofread automatically before copy approval
+
+Before saving any new draft or revision, read the complete post in US English. Correct clear spelling, punctuation and grammar errors, including missing subjects, missing infinitives, doubled words and agreement. Keep intentional fragments, contractions, cadence and paragraph breaks. Preserve all names, numbers, currency, units, claims, qualifications, links, hashtags and quoted words. If an edit might change meaning, flag it privately for the author instead. Compare before and after, then check the result once more. Do not silently edit approved copy. Corrections after approval require a separate revision and new approval. Archive only the actual first review-ready draft.
+
+## Step 5. Review and iterate
 
 Run linkedin-post-scorer with the same working profile and evidence counts. Resolve blocking findings before marking Ready for Review. Return paste-ready text separately from the review notes. Include date, format, pillar, intended reader, character count, angle, evidence ledger, spacing check and ONE graphic concept. Include story exclusions for a roundup or the project calculation and proposed credits for a spotlight. For authorized daily saves follow the Voice Builder's Draft History procedure. Preserve and verify the exact first draft in the private index before review, then link the source and update the matching Content Index record once. Reconcile earlier approved pairs before writing, including on retries. Never claim an unverified save.
 
-Stop for **Approve / Edit / Remix / Reject**. Approve locks the copy. Edit preserves the author's exact replacement. Only explicit copy approval locks that version. Refresh the voice evidence on approval and before the next draft. Remix changes the argument, structure or emphasis. Reject returns to the strategist for the next distinct eligible concept for that day. Preserve review feedback when authorized. Only after written approval may linkedin-graphic-designer produce artwork. Present copy with art for separate final approval. Never publish.
+Stop for **Approve / Edit / Remix / Reject**. Approve locks the copy. Edit preserves the author's exact replacement. Only explicit copy approval locks that version. Refresh the voice evidence on approval and before the next draft. Remix changes the argument, structure or emphasis. Reject returns to the strategist for the next distinct eligible concept for that day. Preserve review feedback when authorized. The review app checks spelling and grammar on save and before approval. Only after written approval may [Graphic Designer](../linkedin-graphic-designer/SKILL.md) produce artwork. In the app, approval opens graphic review automatically. Regeneration uses the reviewer’s comments and requires fresh graphic approval. Never transfer approval to changed text or an alternate image. Buffer draft delivery requires a separate explicit confirmation. Never publish.
 
 ## Scope and license
 
