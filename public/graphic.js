@@ -40,17 +40,18 @@ const Studio=(()=>{
     size:choice(model?.size,['standard','large'],old?.size||'standard'),
     accent:choice(model?.accent,['ochre','blue','none'],old?.accent||'ochre')};
   if(!old&&!feedback&&quotes.length===2){next.layout='comparison';if(!model?.headline)next.headline=aiMail?'Which reply would you send?':'What changed between these examples?'}
-  if(/dark|navy|black background/.test(f))next.theme='navy';
+  if(/dark|navy|black background|midnight/.test(f))next.theme='navy';
   else if(/white/.test(f))next.theme='white';
   else if(/sage|green background/.test(f))next.theme='sage';
   else if(/cream|warm|paper|light background/.test(f))next.theme='paper';
-  if(/bigger|larger|bolder/.test(f))next.size='large';
-  if(/smaller/.test(f))next.size='standard';
+  if(/bigger|larger|bolder|increase|enlarge/.test(f))next.size='large';
+  if(/smaller|shrink|decrease/.test(f))next.size='standard';
   if(/blue/.test(f))next.accent='blue';
-  if(/no (?:line|accent|underline)/.test(f))next.accent='none';
-  if(/compar|both quotes/.test(f))next.layout='comparison';
+  if(/(?:no|remove|drop|hide) (?:the )?(?:line|accent|underline)/.test(f))next.accent='none';
+  if(/(?:remove|no|drop|hide) (?:the )?(?:label|topic)/.test(f))next.label='';
+  if(/compar|both quotes|both replies/.test(f))next.layout='comparison';
   if(/sans|bold statement/.test(f))next.layout='statement';
-  if(/serif|headline only|less text|minimal/.test(f))next.layout='headline';
+  if(/headline only|less text|minimal/.test(f)||(/serif/.test(f)&&!/sans/.test(f)))next.layout='headline';
   if(/headline only|less text|no (?:body|detail|subtitle)/.test(f))next.detail='';
   const explicit=feedback.match(/(?:title|headline)\s*(?:to|:|=|should (?:be|say))\s*["“]?([^"”\n]{3,62})["”]?$/i);
   if(explicit&&clean(explicit[1],62))next.headline=clean(explicit[1],62);
@@ -59,8 +60,17 @@ const Studio=(()=>{
   if(old&&JSON.stringify(next)===JSON.stringify(old))next.theme=old.theme==='paper'?'navy':'paper';
   return {design:next,quotes};
  }
- async function draw(text,model,feedback,old) {
+ async function draw(text,model,feedback,old,custom={}) {
   const {design:d,quotes}=plan(text,model,feedback,old);
+  if(custom.layout==='comparison'&&quotes.length!==2)throw Error('Comparison needs two short quotes in the approved copy.');
+  for(const k of ['headline','detail','label']){
+   if(typeof custom[k]==='string'&&(custom[k].match(/[$£€]?\d[\d,.]*%?/g)||[]).some(n=>!text.includes(n)))throw Error('Use figures from the approved copy.');
+  }
+  if(Object.keys(custom).length){
+   const base=feedback?d:old||d;
+   Object.assign(d,base,custom);
+   if(!d.headline.trim())throw Error('Add a headline to continue.');
+  }
   const c=document.createElement('canvas');c.width=1080;c.height=1350;
   const ctx=c.getContext('2d');if(!ctx)throw Error('Canvas unavailable. Choose a graphic instead.');
   const [bg,ink,card,border,copper,blue]=themes[d.theme], accent=d.accent==='blue'?blue:copper;

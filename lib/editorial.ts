@@ -19,7 +19,7 @@ const protectedPart = /https?:\/\/\S+|[\w.+-]+@[\w.-]+|“[^”]*”|"[^"]*"|[@#
 function anchors(s:string) {
   return JSON.stringify([s.match(protectedPart),s.match(/\b[A-Z]{2,}\b/g)]);
 }
-const fixes:Record<string,string>={teh:"the",recieve:"receive",recieved:"received",seperate:"separate",definately:"definitely",wierd:"weird",adress:"address",becuase:"because",thier:"their",wich:"which",occured:"occurred",untill:"until",alot:"a lot",tomorow:"tomorrow",sucess:"success",aproved:"approved",speeling:"spelling",grammer:"grammar",responce:"response",accomodate:"accommodate",buisness:"business",managment:"management"};
+const fixes:Record<string,string>={teh:"the",recieve:"receive",recieved:"received",seperate:"separate",definately:"definitely",wierd:"weird",adress:"address",becuase:"because",thier:"their",wich:"which",occured:"occurred",untill:"until",alot:"a lot",tomorow:"tomorrow",sucess:"success",aproved:"approved",speeling:"spelling",grammer:"grammar",responce:"response",accomodate:"accommodate",buisness:"business",managment:"management",mispelled:"misspelled",mispelling:"misspelling",developement:"development",acquistion:"acquisition",proforma:"pro forma",rennovation:"renovation",maintenence:"maintenance",tomorroww:"tomorrow",realy:"really",goverment:"government",comitment:"commitment",occurrance:"occurrence",recomend:"recommend",neccessary:"necessary",appoval:"approval",calender:"calendar",speling:"spelling",succesful:"successful",acheive:"achieve",beleive:"believe",tounge:"tongue",seperately:"separately",recieving:"receiving",wierdly:"weirdly",grammaticaly:"grammatically",tommorow:"tomorrow",responsiblity:"responsibility",writting:"writing",affortable:"affordable",experiance:"experience",differnt:"different"};
 export function basicProof(s:string) {
   return s.split(/(“[^”]*”|"[^"]*"|https?:\/\/\S+|[\w.+-]+@[\w.-]+|[@#][\w-]+)/g).map((part,n)=>n%2?part:
     part.replace(/\b[A-Za-z]+\b/g,w=>{
@@ -28,6 +28,16 @@ export function basicProof(s:string) {
     }).replace(/\b(the|and|a|to|your|of|for|in) +\1\b/gi,"$1")
       .replace(/\b([Ww]ant(?:s|ed)? (?:it|them|him|her|us|me|you)) (respond|reply|send|check|review|read|write|prepare|approve|draft|create|do|fix|run|work|handle)\b/g,"$1 to $2")
       .replace(/\b([Ss]ee if|[Cc]heck if|[Tt]est whether) (catches|detects|works|finds|flags|handles|sends|fixes)\b/g,"$1 it $2")
+      .replace(/\b([Tt]hey|[Ww]e|[Yy]ou) is\b/g,"$1 are")
+      .replace(/\b([Tt]hey|[Ww]e|[Yy]ou) has\b/g,"$1 have")
+      .replace(/\b([Hh]e|[Ss]he|[Ii]t) have been\b/g,"$1 has been")
+      .replace(/\b([Ii]t|[Hh]e|[Ss]he) don['’]t\b/g,"$1 doesn’t")
+      .replace(/\b[Ii] has\b/g,"I have")
+      .replace(/\b([Cc]ould|[Ww]ould|[Ss]hould) of (been|had|done|made|gone|seen|said|sent|taken|known)\b/g,"$1 have $2")
+      .replace(/\b([Yy]ou) (?:was)\b/g,"$1 were")
+      .replace(/\b([Tt]hey|[Ww]e) was\b/g,"$1 were")
+      .replace(/\b([Tt]hey|[Ww]e|[Yy]ou) doesn['’]t\b/g,"$1 don’t")
+      .replace(/\b([Ii]t|[Hh]e|[Ss]he) (?:are) (going|getting|making|working|running|doing)\b/g,"$1 is $2")
       .replace(/\bi\b/g,"I")
   ).join("");
 }

@@ -6,7 +6,7 @@
 @media(max-width:780px){.wide{padding:0 16px}main{padding:20px 0 34px}header .wide{height:61px}.brand{font-size:1.05rem}.layout{display:block}.mobile{display:inline-flex}#detail{display:none;position:static}.open #detail{display:block}.open .left,.open #new,.open #refresh,.open .brand{display:none}.open #back{display:flex}.paper{padding:19px 16px 15px}.open main{padding-top:12px}.open main.wide{padding:0 9px}.open .card{overflow:visible}.foot{padding:14px 13px calc(14px + env(safe-area-inset-bottom));position:sticky;bottom:0;border-radius:0 0 16px 16px;box-shadow:0 -3px 12px #10203908}.copy{font-size:1rem;line-height:1.55;margin:20px 0}.avatar{width:39px;height:39px}.by{gap:9px}.by b{font-size:.94rem}.by small{font-size:.805rem}.actions{gap:7px}.actions button,.actions a.action{padding:10px 12px;font-size:.89rem}.actions .primary{flex:auto}.foot .note{margin:0 0 9px;font-size:.82rem}.tabs button{min-height:42px}.item{padding:17px;background:white!important;border:1px solid var(--rule)!important;box-shadow:none!important}h1{font-size:1.65rem}header .actions{gap:4px}textarea{min-height:44dvh}#back{padding-left:0}#sync{font-size:.79rem}.spread{gap:6px}.actions button svg{width:17px}.pill{font-size:.76rem}.card{border-radius:15px}.open header .wide{justify-content:flex-start}.open header{margin-bottom:10px}}
 #back{display:none}@media(max-width:375px){.avatar{display:none}.actions button{padding:8px 10px}.actions button svg{display:none}.tabs button{font-size:.81rem}}
 #connection{display:flex;align-items:center;gap:6px;margin-top:5px;color:var(--muted);font-size:.83rem}#connection:before{content:"";height:8px;width:8px;background:#a7b0be;border-radius:50%}#connection.ready:before{background:#168357}.sent{display:block;color:#167049;margin-top:7px;font-size:.82rem}
-.studio{margin-top:20px;border-top:1px solid var(--rule);padding-top:20px;scroll-margin-top:12px}.studio h2{margin:0}.studio label:not(.add),summary{display:block;font-weight:600;margin:16px 0 6px;font-size:.94rem}.studio summary{cursor:pointer}.studio textarea{min-height:76px;margin:6px 0 12px}.studio .media{height:auto;max-height:min(65dvh,570px);background:#f1f3f5}.studio .sub{overflow-wrap:anywhere}.studio .sub:empty{display:none}.versions{display:flex;gap:5px;flex-wrap:wrap}.versions [aria-pressed=true]{color:#fff;background:var(--blue)}.versions button{min-height:40px;padding:6px 10px}.proof{padding:12px;background:#edf4fc;color:#24486a;border-radius:10px;font-size:.94rem;margin:12px 0}.proof p{white-space:pre-wrap;overflow-wrap:anywhere}.step{font-size:.89rem;color:#155cab;font-weight:600;margin:18px 0}.studio .actions{margin-bottom:10px}@media(max-width:780px){.studio .media{max-height:55dvh}.foot{position:static!important}.studio{scroll-margin-top:8px}}
+.studio{margin-top:20px;border-top:1px solid var(--rule);padding-top:20px;scroll-margin-top:12px}.studio h2{margin:0}.studio label:not(.add),summary{display:block;font-weight:600;margin:16px 0 6px;font-size:.94rem}.studio summary{cursor:pointer}.studio textarea{min-height:76px;margin:6px 0 12px}.studio .media{height:auto;max-height:min(65dvh,570px);background:#f1f3f5}.studio .sub{overflow-wrap:anywhere}.studio .sub:empty{display:none}.versions{display:flex;gap:5px;flex-wrap:wrap}.versions [aria-pressed=true]{color:#fff;background:var(--blue)}.versions button{min-height:40px;padding:6px 10px}.proof{padding:12px;background:#edf4fc;color:#24486a;border-radius:10px;font-size:.94rem;margin:12px 0}.proof p{white-space:pre-wrap;overflow-wrap:anywhere}.step{font-size:.89rem;color:#155cab;font-weight:600;margin:18px 0}.studio .actions{margin-bottom:10px}.settings{padding:0 0 12px;border-bottom:1px solid var(--rule)}.settings input,.settings select{display:block;min-width:0;width:100%;font:400 1rem/1.4 system-ui;color:var(--ink,#182536);background:#fff;border:1px solid #bdc7d4;padding:10px;border-radius:8px;margin:5px 0}.settings select{text-transform:capitalize}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.settings label{min-width:0}@media(max-width:780px){.studio .media{max-height:55dvh}.foot{position:static!important}.studio{scroll-margin-top:8px}}
 </style></head><body>
 <header><div class="wide row"><div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 3h13v18H4zM8 8h5M8 12h3M12 16l3 3 7-9"/></svg></span>Post Review</div><button id="back" class="subtle">All posts</button><div class="actions"><button class="subtle" title="Refresh posts" aria-label="Refresh posts" id="refresh"></button><button id="new" class="primary">New post</button></div></div></header>
 <div class="wide"><main><div id="alert" role="alert" hidden class="banner"></div><div class="layout"><section class="left"><div class="row headline"><h1>LinkedIn</h1><span id="sync" aria-live="polite"></span></div><div role="status" id="connection">Checking Buffer…</div><nav class="tabs" aria-label="Post status" id="tabs"></nav><div id="queue" class="stack"></div></section><section id="detail" aria-label="Post preview"></section></div></main></div>
@@ -28,6 +28,26 @@ let art=null, gallery=[],reviewToken='',storageNote='',checkedCopy='',proofNote=
 function forgetStudio(){
  art=null;gallery=[];reviewToken='';storageNote='';artMessage='';checkedCopy='';proofNote='';originalCopy='';
 }
+async function proofOnDevice(text){
+ const service=globalThis.Proofreader;
+ const opts={expectedInputLanguages:['en']};
+ const anchors=s=>JSON.stringify([s.match(/https?:\/\/\S+|[\w.+-]+@[\w.-]+|“[^”]*”|"[^"]*"|[@#][\w-]+|[$€£]?\d[\d.,:/-]*%?|\b(?:not|never|no|cannot|must|may|will|can|should|would|could|might|\w+n['’]t)\b|\n/gi),s.match(/\b[A-Z]{2,}\b/g)]);
+ let session;
+ try{
+  if(!service||await service.availability(opts)!=='available')return null;
+  session=await service.create(opts);
+  const out=(await session.proofread(text)).correctedInput;
+  if(typeof out==='string'&&valid(out)&&anchors(out)===anchors(text)&&Math.abs(out.length-text.length)<=Math.max(16,text.length*.08))return out;
+ }catch{}finally{session?.destroy?.()}
+ return null;
+}
+function controls(d){
+ if(!d)return '';
+ const field=(name,label,max)=>'<label>'+label+'<input data-design="'+name+'" maxlength="'+max+'" value="'+esc(d[name])+'"></label>';
+ const select=(name,label,list)=>'<label>'+label+'<select data-design="'+name+'">'+list.map(v=>'<option value="'+v+'"'+(d[name]===v?' selected':'')+'>'+v+'</option>').join('')+'</select></label>';
+ return '<details class="settings"><summary>Edit design details</summary>'+field('headline','Headline',62)+field('label','Topic label',25)+field('detail','Supporting text for single statements',125)+
+ '<div class="options">'+select('theme','Background',['paper','white','navy','sage'])+select('accent','Accent',['ochre','blue','none'])+select('layout','Layout',['headline','statement','comparison'])+select('size','Type size',['standard','large'])+'</div><small>Select Regenerate to apply. Comparison uses two quotes from the approved post.</small></details>';
+}
 function graphicTools(){
  const v=gallery.indexOf(art)+1;
  const revisions=gallery.length<2?'':'<div class="versions" aria-label="Design history">'+gallery.map((g,n)=>'<button data-do="version" data-v="'+n+'" class="sm" aria-pressed="'+(g===art)+'">V'+(n+1)+'</button>').join('')+'</div>';
@@ -37,7 +57,7 @@ function graphicTools(){
  (art.alt?'<details><summary>Alt text</summary><p>'+esc(art.alt)+'</p></details>':''):'';
  return '<section class="studio" id="studio" aria-label="Graphic review"><div class="row"><h2>'+(reviewToken?'Final review':'Graphic review')+'</h2><small>'+(art?'Version '+v:'')+'</small></div>'+
  '<p class="sub" role="status">'+esc(artMessage)+'</p>'+proof+
- (!reviewToken?'<label for="feedback">What should change?</label><textarea id="feedback" rows="2" maxlength="600" placeholder="Try a dark background, larger headline and less text."></textarea>'+
+ (!reviewToken?controls(art?.design)+'<label for="feedback">What should change?</label><textarea id="feedback" rows="2" maxlength="600" placeholder="Try a dark background, larger headline and less text."></textarea>'+
  '<div class="actions">'+button('regen',art?'Regenerate':'Generate graphic','','layers')+'<label class="add sm" for="asset">Upload instead</label><input hidden id="asset" type="file" accept="image/png,image/jpeg"></div>':'')+
  '<p class="sub">'+esc(storageNote)+'</p></section>';
 }
@@ -58,6 +78,13 @@ async function produce(i,restore=false,uploaded=null){
  if(active!==i||i.status!=='Approved'||receipt(i)||busy)return;
  const feedback=$('feedback')?.value.trim()||'';
  const prior=art?.design||null;
+ const custom={};
+ if(prior&&!restore&&!uploaded){
+  for(const input of document.querySelectorAll('[data-design]')){
+   const name=input.dataset.design;
+   if(input.value.trim()!==prior[name])custom[name]=input.value.trim();
+  }
+ }
  lock(true);warn();artMessage=restore?'Opening graphic…':'Preparing graphic…';reviewToken='';final=false;render();lock(true);
  if(!restore)moveToArt();
  try{
@@ -79,10 +106,10 @@ async function produce(i,restore=false,uploaded=null){
   }else{
    artMessage='Creating your graphic…';render();lock(true);
    const result=await api('editorial',{action:'design',...artPayload(i),comments:feedback,previous:JSON.stringify(prior)});
-   next=await Studio.draw(i.finalPost,result.design,feedback,prior);
+   next=await Studio.draw(i.finalPost,result.design,feedback,prior,custom);
    artMessage=result.design?'':'Using local layout controls. Try “navy”, “larger”, “headline only” or “title: …”.';
    if(next.digest===art?.digest){
-    next=await Studio.draw(i.finalPost,{...next.design,theme:next.design.theme==='navy'?'paper':'navy'},feedback,prior);
+    next=await Studio.draw(i.finalPost,{...next.design,theme:next.design.theme==='navy'?'paper':'navy'},feedback,prior,custom);
     if(next.digest===art?.digest)throw Error('No visible change. Try a different headline or layout.');
    }
   }
@@ -92,7 +119,7 @@ async function produce(i,restore=false,uploaded=null){
   gallery=gallery.concat(next).slice(-5);displayArt(next);await storeArt(i);
  }catch(e){artMessage=e.message+' '+(art?'Your previous graphic is still here.':'Try again or upload an image.');}
  finally{
-  lock(false);render();if($('feedback')&&artMessage&&feedback)$('feedback').value=feedback;moveToArt();
+  lock(false);render();if($('feedback')&&artMessage&&feedback&&art?.feedback!==feedback)$('feedback').value=feedback;moveToArt();
  }
 }
 async function approveArt(){
@@ -117,6 +144,10 @@ async function proofread(action){
   lock(true);notify('Checking grammar and spelling…');
   try{
    const result=await api('editorial',{action:'proof',text:source});
+   if(result.basic){
+    const checked=await Promise.race([proofOnDevice(result.text),new Promise(resolve=>setTimeout(()=>resolve(null),6000))]);
+    if(checked){result.text=checked;result.basic=false}
+   }
    if(!valid(result.text))throw Error('Review the corrected draft before continuing.');
    const changed=result.text!==source;
    checkedCopy=result.text;
@@ -146,7 +177,7 @@ const receiptKey=i=>'buffer.v1.'+i.fileId+'.'+i.updatedAt;
 function receipt(i){try{return localStorage.getItem(receiptKey(i))||''}catch{return ''}}
 function notify(msg){$('toast').textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',3900)}
 function warn(msg=''){$('alert').textContent=msg;$('alert').hidden=!msg}
-function lock(on){busy=on;document.querySelectorAll('button,textarea').forEach(b=>b.disabled=on);if(!on)count()}
+function lock(on){busy=on;document.querySelectorAll('button,textarea,input,select').forEach(b=>b.disabled=on);if(!on)count()}
 function ask(title,info,label,fn){const d=$('confirm');d.querySelector('h2').textContent=title;d.querySelector('p').textContent=info;$('yes').textContent=label;confirmAction=fn;d.showModal()}
 $('cancel').onclick=()=>$('confirm').close();
 $('yes').onclick=()=>{const fn=confirmAction;confirmAction=null;$('confirm').close();if(fn)fn()};
@@ -319,7 +350,10 @@ $('detail').onclick=e=>{
   const v=gallery[Number(e.target.closest('[data-v]').dataset.v)];
   if(v){displayArt(v);artMessage='';render();storeArt(active)}
  }
- if(a==='approveGraphic')approveArt();
+ if(a==='approveGraphic'){
+  if($('feedback')?.value.trim()||[...document.querySelectorAll('[data-design]')].some(el=>el.value.trim()!==art.design[el.dataset.design])){notify('Regenerate to apply your changes before approval.');return}
+  approveArt();
+ }
  if(a==='changeGraphic'){reviewToken='';artMessage='';render();moveToArt()}
  if(a==='restoreText'&&originalCopy){
   const restored=originalCopy;originalCopy='';checkedCopy=restored;proofNote='Original wording selected for review.';editing=true;render();$('editor').value=restored;count();
