@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graphic handoff</title>
+<style>
+body{margin:40px auto;padding:0 22px;max-width:650px;background:#f6f7f9;color:#182536;font:16px/1.5 system-ui}
+textarea,button{display:block;border:1px solid #bdc7d4;padding:12px;border-radius:10px;font:inherit;margin:12px 0}
+textarea{width:100%;box-sizing:border-box}button{background:#155cab;color:white;cursor:pointer}button:disabled{opacity:.5}
+img{display:block;max-width:min(100%,360px);margin:20px auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}p{overflow-wrap:anywhere}
+</style></head><body>
+<h1>Graphic handoff</h1>
+<p>Stage a finished PNG for one approved post. This replaces the review image only. It never approves or sends a post.</p>
+<label for="package">Private graphic package</label>
+<textarea id="package" spellcheck="false" rows="2" autocomplete="off"></textarea>
+<button id="inspect">Check package</button>
+<p role="status" id="status"></p><p id="current"></p>
+<pre id="caption"></pre><img id="proof" hidden alt="">
+<button id="save" disabled>Use this graphic for review</button>
+<a href="/review.html">Return to Post Review</a>
+<script src="/graphic.js?v=3"></script><script src="/artwork.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let staged=null,url='';
+function clear(){
+ staged=null;$('save').disabled=true;
+ if(url)URL.revokeObjectURL(url);
+ $('proof').removeAttribute('src');$('proof').hidden=true;
+ for(const id of ['caption','current','status'])$(id).textContent='';
+}
+$('package').oninput=clear;
+function lock(state){$('package').disabled=state;$('inspect').disabled=state;$('save').disabled=state||!staged}
+$('inspect').onclick=async()=>{
+ clear();lock(true);
+ try{
+  const {fileId,version,text,alt,png,sha256}=JSON.parse($('package').value);
+  if(![fileId,version,text,alt,png].every(x=>typeof x==='string'&&x.trim())||png.length>5333336)throw Error('Invalid package.');
+  const blob=new Blob([Uint8Array.from(atob(png),c=>c.charCodeAt(0))],{type:'image/png'});
+  if(await Studio.digest(blob)!==sha256)throw Error('The image checksum does not match.');
+  const post={fileId,updatedAt:version,finalPost:text};
+  const bitmap=await createImageBitmap(blob);
+  const ok=bitmap.width===1080&&bitmap.height===1350;bitmap.close();
+  if(!ok)throw Error('Check graphic dimensions.');
+  const prior=await sharedGraphic(post,'check');
+  $('package').value='';$('caption').textContent=text;
+  $('proof').alt=alt;$('proof').src=url=URL.createObjectURL(blob);$('proof').hidden=false;
+  $('current').textContent='Current graphic · '+(prior||'None');
+  $('status').textContent=fileId+' · '+version+' · '+sha256+(sha256===prior?' · Already current':'');
+  if(prior!==sha256)staged={post,prior,blob,alt,sha256};
+ }catch(e){$('status').textContent=e instanceof SyntaxError?'Invalid package format.':e.message}finally{lock(false)}
+};
+$('save').onclick=async()=>{
+ if(!staged)return;
+ const job=staged;lock(true);
+ try{
+  const saved=await sharedGraphic(job.post,job.prior?'replace':'first',job,job.prior);
+  if(saved.digest!==job.sha256||await sharedGraphic(job.post,'check')!==job.sha256)throw Error('Another graphic was saved. Check the current image.');
+  $('current').textContent='Verified in Post Review · '+saved.digest;
+ }catch(e){$('current').textContent=e.message}finally{staged=null;lock(false)}
+};
+</script></body></html>
