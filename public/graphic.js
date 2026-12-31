@@ -7,21 +7,7 @@ const Studio=(()=>{
   sage:['#e5ece7','#182d2b','#fdfefb','#c8d7cc','#975627','#285f9a']
  };
  const digest=async blob=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),n=>n.toString(16).padStart(2,'0')).join('');
- const key=i=>digest(new Blob([JSON.stringify([i.fileId,i.updatedAt,i.finalPost])]));
- function cache(k,value){
-  return new Promise((resolve,reject)=>{
-   const req=indexedDB.open('review-art-v1',1);
-   req.onupgradeneeded=()=>req.result.createObjectStore('proofs');
-   req.onerror=()=>reject(req.error);
-   req.onsuccess=()=>{
-    const db=req.result,tx=db.transaction('proofs',value?'readwrite':'readonly'),store=tx.objectStore('proofs');
-    const op=value?store.put(value,k):store.get(k);
-    tx.oncomplete=()=>{db.close();resolve(op.result)};
-    tx.onabort=()=>{db.close();reject(tx.error)};
-   };
-  });
- }
- function plan(text,model,feedback='',old=null){
+ function plan(text,model,old=null){
   const quotes=Array.from(text.matchAll(/[“"]([^”"\n]{3,80})[”"]/g),m=>m[0]).slice(0,2);
   const clean=(v,max)=>typeof v==='string' && v.trim().length<=max && !/[<>\n\r]/.test(v) &&
    (v.match(/[$£€]?\d[\d,.]*%?/g)||[]).every(n=>text.includes(n))?v.trim():'';
@@ -31,7 +17,6 @@ const Studio=(()=>{
   const title=short || (parts[0]||text).slice(0,57).replace(/\s+\S*$/,'')+'…';
   const lead=parts.find(s=>s!==short&&s.length<=125)||'';
   const choice=(v,list,d)=>list.includes(v)?v:d;
-  const f=feedback.toLowerCase();
   const next={headline:clean(model?.headline,62)||old?.headline||(aiMail&&quotes.length===2?'Which reply would you send?':title),
     detail:model?.detail===''?'':clean(model?.detail,125)||old?.detail||lead,
     label:clean(model?.label,25)||old?.label||(aiMail?'AI email test':'')||(/\bAI\b/.test(text)?'AI':''),
@@ -39,40 +24,14 @@ const Studio=(()=>{
     layout:choice(model?.layout,['statement','headline','comparison'],old?.layout||'headline'),
     size:choice(model?.size,['standard','large'],old?.size||'standard'),
     accent:choice(model?.accent,['ochre','blue','none'],old?.accent||'ochre')};
-  if(!old&&!feedback&&quotes.length===2){next.layout='comparison';if(!model?.headline)next.headline=aiMail?'Which reply would you send?':'What changed between these examples?'}
-  if(/dark|navy|black background|midnight/.test(f))next.theme='navy';
-  else if(/white/.test(f))next.theme='white';
-  else if(/sage|green background/.test(f))next.theme='sage';
-  else if(/cream|warm|paper|light background/.test(f))next.theme='paper';
-  if(/bigger|larger|bolder|increase|enlarge/.test(f))next.size='large';
-  if(/smaller|shrink|decrease/.test(f))next.size='standard';
-  if(/blue/.test(f))next.accent='blue';
-  if(/(?:no|remove|drop|hide) (?:the )?(?:line|accent|underline)/.test(f))next.accent='none';
-  if(/(?:remove|no|drop|hide) (?:the )?(?:label|topic)/.test(f))next.label='';
-  if(/compar|both quotes|both replies/.test(f))next.layout='comparison';
-  if(/sans|bold statement/.test(f))next.layout='statement';
-  if(/headline only|less text|minimal/.test(f)||(/serif/.test(f)&&!/sans/.test(f)))next.layout='headline';
-  if(/headline only|less text|no (?:body|detail|subtitle)/.test(f))next.detail='';
-  const explicit=feedback.match(/(?:title|headline)\s*(?:to|:|=|should (?:be|say))\s*["“]?([^"”\n]{3,62})["”]?$/i);
-  if(explicit&&clean(explicit[1],62))next.headline=clean(explicit[1],62);
-  if(!model&&feedback&&!/larger|bigger|smaller|white|navy|dark|blue|green|sage|warm|cream|paper|light|title|headline|accent|no |compar|bold|sans|serif|minimal|less text/.test(f)&&old)next.layout=old.layout==='headline'?'statement':'headline';
+  if(!old&&quotes.length===2){next.layout='comparison';if(!model?.headline)next.headline=aiMail?'Which reply would you send?':'What changed between these examples?'}
   if(next.layout==='comparison'&&quotes.length!==2)next.layout='headline';
-  if(old&&JSON.stringify(next)===JSON.stringify(old))next.theme=old.theme==='paper'?'navy':'paper';
   return {design:next,quotes};
  }
- async function draw(text,model,feedback,old,custom={}) {
-  const {design:d,quotes}=plan(text,model,feedback,old);
-  if(custom.layout==='comparison'&&quotes.length!==2)throw Error('Comparison needs two short quotes in the approved copy.');
-  for(const k of ['headline','detail','label']){
-   if(typeof custom[k]==='string'&&(custom[k].match(/[$£€]?\d[\d,.]*%?/g)||[]).some(n=>!text.includes(n)))throw Error('Use figures from the approved copy.');
-  }
-  if(Object.keys(custom).length){
-   const base=feedback?d:old||d;
-   Object.assign(d,base,custom);
-   if(!d.headline.trim())throw Error('Add a headline to continue.');
-  }
+ async function draw(text,model) {
+  const {design:d,quotes}=plan(text,model);
   const c=document.createElement('canvas');c.width=1080;c.height=1350;
-  const ctx=c.getContext('2d');if(!ctx)throw Error('Canvas unavailable. Choose a graphic instead.');
+  const ctx=c.getContext('2d');if(!ctx)throw Error('Canvas unavailable. Refresh to try again.');
   const [bg,ink,card,border,copper,blue]=themes[d.theme], accent=d.accent==='blue'?blue:copper;
   const serif='Georgia, "Times New Roman", "Liberation Serif", serif',sans='Arial, "Liberation Sans", sans-serif';
   function box(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
@@ -90,7 +49,7 @@ const Studio=(()=>{
     const dy=Math.round(size*1.14);
     if(lines.length*dy<=h && lines.every(l=>width(l)<=w))return {font,lines,dy,size};
    }
-   throw Error('This design needs fewer words. Enter a shorter headline or use a custom image.');
+   throw Error('This design needs fewer words. Ask for a revision in ChatGPT.');
   }
   function paint(spec,x,y,highlight){
    ctx.font=spec.font;ctx.fillStyle=ink;
@@ -139,7 +98,7 @@ const Studio=(()=>{
   }
   const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));
   if(!blob||blob.size>4000000)throw Error('Could not export the graphic. Try again.');
-  return {blob,design:d,alt,feedback,digest:await digest(blob)};
+  return {blob,design:d,alt,digest:await digest(blob)};
  }
- return {key,cache,digest,draw,plan};
+ return {digest,draw,plan};
 })();

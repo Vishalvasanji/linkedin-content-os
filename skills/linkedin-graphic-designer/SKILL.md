@@ -1,6 +1,6 @@
 ---
 name: linkedin-graphic-designer
-description: "Create a LinkedIn graphic for approved copy, including when Vishal says he approved today's post. Check the live Content Index, use the private visual references, render an editable HTML/SVG and a mobile-tested PNG, then stop for media review. For unapproved copy provide a concept only."
+description: "Create or revise a LinkedIn graphic for approved copy in chat and hand off only the chosen result, including when Vishal says he approved today's post. Check the live Content Index, use the private visual references, render an editable HTML/SVG and a mobile-tested PNG, then stop for media review. For unapproved copy provide a concept only."
 ---
 
 # LinkedIn Graphic Designer
@@ -55,6 +55,14 @@ Check material against [Claims Verifier](../linkedin-claims-verifier/SKILL.md). 
 2. Re-read the index and approval evidence before saving or presenting. Stop if the approved tuple changed. Never attach an old proof to a revised post.
 3. Use the designated private Working Assets folder. Check for existing files named `<Content ID>-graphic-v<N>.html` and `.png`. Verify the version and exact copy inside the source before reuse. For an identical retry reuse the verified pair or finish only the missing file from that source. Preserve earlier versions. Use the next free number for a requested revision or newly approved copy. If identity is uncertain, flag it. Never put outputs in the reference folder.
 4. Verify saved filenames, destinations and file sizes. Present the graphic and editable proof with the unchanged approved caption and alt text for final review. If storage fails, supply the available files privately and specify what remains unsaved. Stop here. Do not approve media, send to Buffer, schedule, publish or produce video.
+
+## 6. Handle revisions in chat
+
+The review app creates and shows one first proof on copy approval. For a change request, inspect the actual graphic in the private app. Capture its image digest with the approved copy version before revising. Keep the displayed proof in place while trying alternatives. Preserve prior versions in private Working Assets. Show the revised proof here and wait for Vishal to select the final image. A request for a change alone does not select the result.
+
+After an explicit selection, retain the useful design lesson privately in the existing Visual Reference Index. Record the date, scope, specific change and chosen example. Keep a one-off decision scoped to that post unless Vishal describes a broader preference or repeats it across examples. Separate direct feedback from inferences. Never treat tests, silence or copy approval as design approval. Check for duplicate entries and verify the note. Consult these decisions for the next brief.
+
+For the selected replacement, recheck step 1. Open the existing authenticated production review origin at `/art-handoff.html`. Use the private form to enter a JSON object with `fileId` (Content ID), `version` (the app's exact Last Updated), `text` (literal approved caption), `alt`, `sha256` (lowercase hexadecimal digest of the PNG bytes) and `png` (standard base64 without a data URL prefix). Do not put this package in a URL, a public file or a commit. Check the preview and compare the current image digest to the starting version. Stop on conflicts. If already current, skip the write. Otherwise choose **Use this graphic for review**, check the readback digest, refresh the post and confirm the preview. After any timeout, inspect before retrying. Report access failures privately. Leave graphic approval and the final Buffer action to Vishal in the review app.
 
 ## Scope and license
 

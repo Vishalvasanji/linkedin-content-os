@@ -1,3 +1,4 @@
+import {requireCurrent} from "@/lib/graphic-store";
 import {failure,readJson,requiredString,success} from "@/lib/api";
 import {ConnectorError} from "@/lib/connector";
 import {indexRead} from "@/lib/index-store";
@@ -29,11 +30,10 @@ export async function POST(request:Request) {
     if(body.action==="approveGraphic"){
       const digest=requiredString(body,"sha256",64);
       if(!/^[a-f0-9]{64}$/.test(digest))throw new ConnectorError("Check the image first.",400,"IMAGE_FORMAT");
+      await requireCurrent(item,digest);
       return success({receipt:mediaReceipt(item,digest)});
     }
-    const comments=typeof body.comments==="string"?body.comments.trim().slice(0,600):"";
-    const previous=typeof body.previous==="string"?body.previous.slice(0,700):"";
-    const design=await assist(request,"design",{caption:item.finalPost,comments,previous});
+    const design=await assist(request,"design",{caption:item.finalPost});
     return success({design});
   }catch(err){return failure(err);}
 }

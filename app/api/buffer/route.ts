@@ -1,3 +1,4 @@
+import {requireCurrent} from "@/lib/graphic-store";
 import { createHash } from "node:crypto";
 import { matchesMedia } from "@/lib/editorial";
 import { failure, success } from "@/lib/api";
@@ -50,6 +51,7 @@ export async function POST(request: Request) {
           throw new ConnectorError("Sheet copy changed. Refresh and check approval again.",409,"STALE_DRAFT");
         if(!matchesMedia(current,digest,form.get("mediaReceipt")))
           throw new ConnectorError("Review and approve this graphic first.",409,"MEDIA_REQUIRED");
+        await requireCurrent(current,digest);
       }
       await verifyApproval();
       const channel = await profile();
