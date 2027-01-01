@@ -48,6 +48,8 @@ Only when explicitly requested, use these specialized formats.
 
 ## Step 4. Proofread automatically before copy approval
 
+Apply the Voice Builder's standing readability preference. Read the full draft as a non-specialist before saving. If the reader cannot explain the one idea, follow the example and understand the result on the first reading, simplify the language or calculation. Move technical detail into review notes while retaining essential qualifications.
+
 Before saving any new draft or revision, read the complete post in US English. Correct clear spelling, punctuation and grammar errors, including missing subjects, missing infinitives, doubled words and agreement. Keep intentional fragments, contractions, cadence and paragraph breaks. Preserve all names, numbers, currency, units, claims, qualifications, links, hashtags and quoted words. If an edit might change meaning, flag it privately for the author instead. Compare before and after, then check the result once more. Do not silently edit approved copy. Corrections after approval require a separate revision and new approval. Archive only the actual first review-ready draft.
 
 ## Step 5. Review and iterate
