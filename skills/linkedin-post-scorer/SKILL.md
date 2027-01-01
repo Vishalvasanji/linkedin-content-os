@@ -15,6 +15,8 @@ If a Strategy brief exists, check the draft against its reader, decision and dis
 
 Hold for unsupported material claims, wrong calculations, unverified personal experience, confidential detail, missing required facts or repetition without a new implication. For youth sports check the relevance to parents or coaches, accuracy of any rule, protection of minors and absence of forced business analogies. Hold if a child can be identified from combined clues. For AI check that the reader has a real decision, that tool claims are current, and that reported benefits account for human review and comparable output. Allow standalone AI. For housing development check the residential scope and actual delivery decision. For affordable housing check the specific effect on access, rents, funding or preservation. For a housing spotlight, confirm credit and local need. For news, check event window and story count. For a carousel, compare every slide with the source. If evidence or the index is missing, label that check pending. Approval remains a human decision regardless of scores.
 
+Require a first-reading comprehension check before Ready for Review. Verify that the post communicates one clear idea in everyday language, and that any example uses only the necessary numbers with easy-to-follow arithmetic. Return Revise if a non-specialist would need to reread the post to understand the takeaway. Keep the supporting technical detail in private review notes without losing material qualifications.
+
 ## Step 3. Score the post
 
 Use 1-10 per available dimension. Give one concrete reason and the highest-impact change. Use 1 for absent, 5 for understandable but generic and 10 for specific, supported, decision-useful writing. Mark unsupported comparisons unavailable.
