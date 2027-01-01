@@ -9,6 +9,8 @@ description: "Refresh Vishal's LinkedIn voice from current approved copy and dir
 
 Pick one reader and one decision per post.
 
+Standing readability preference: focus on one clear idea and one practical takeaway. Use everyday language that a reader outside the industry can understand on the first reading. When an example helps, use one simple, clearly labeled illustration with only the numbers needed to make the point. Show essential arithmetic plainly. Keep detailed formulas and supporting calculations in private review notes while preserving material facts, assumptions and qualifications in plain English.
+
 - Youth sports. Write as a sports dad. Speak to parents, coaches and club leaders about player development, competition, playing time, travel costs, access, coaching and the family experience. Be curious and candid. Let the sports observation stand on its own. Never invent a family anecdote, coaching role or quote.
 - Housing development. Write as a developer for owners, builders, lenders and development teams. Focus on homes and apartments, from site selection and market demand through underwriting, construction, acquisition, rehabilitation and operations. Keep unrelated commercial real estate outside the scope.
 - Affordable housing. Write as an operator for developers, public partners and capital providers. Focus on who can afford a home and how financing, rent limits, subsidies, preservation or policy affect access and long-term viability.
