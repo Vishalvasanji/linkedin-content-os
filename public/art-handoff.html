@@ -8,6 +8,8 @@ img{display:block;max-width:min(100%,360px);margin:20px auto}pre{white-space:pre
 </style></head><body>
 <h1>Graphic handoff</h1>
 <p>Stage a finished PNG for one approved post. This replaces the review image only. It never approves or sends a post.</p>
+<label for="import">Load a private JSON package</label>
+<input type="file" id="import" accept=".json,application/json">
 <label for="package">Private graphic package</label>
 <textarea id="package" spellcheck="false" rows="2" autocomplete="off"></textarea>
 <button id="inspect">Check package</button>
@@ -15,7 +17,7 @@ img{display:block;max-width:min(100%,360px);margin:20px auto}pre{white-space:pre
 <pre id="caption"></pre><img id="proof" hidden alt="">
 <button id="save" disabled>Use this graphic for review</button>
 <a href="/review.html">Return to Post Review</a>
-<script src="/graphic.js?v=3"></script><script src="/artwork.js"></script>
+<script src="/graphic.js?v=3"></script><script src="/artwork.js?v=2"></script>
 <script>
 const $=id=>document.getElementById(id);
 let staged=null,url='';
@@ -26,7 +28,18 @@ function clear(){
  for(const id of ['caption','current','status'])$(id).textContent='';
 }
 $('package').oninput=clear;
-function lock(state){$('package').disabled=state;$('inspect').disabled=state;$('save').disabled=state||!staged}
+$('import').onchange=async()=>{
+ const file=$('import').files[0];
+ if(!file)return;
+ clear();lock(true);$('package').value='';
+ try{
+  if(file.size>5500000)throw Error('Package too large.');
+  $('package').value=await file.text();
+  $('status').textContent='Loaded. Check the package before saving.';
+ }catch(e){$('status').textContent=e.message}
+ finally{$('import').value='';lock(false)}
+};
+function lock(state){$('import').disabled=state;$('package').disabled=state;$('inspect').disabled=state;$('save').disabled=state||!staged}
 $('inspect').onclick=async()=>{
  clear();lock(true);
  try{
@@ -52,6 +65,7 @@ $('save').onclick=async()=>{
  try{
   const saved=await sharedGraphic(job.post,job.prior?'replace':'first',job,job.prior);
   if(saved.digest!==job.sha256||await sharedGraphic(job.post,'check')!==job.sha256)throw Error('Another graphic was saved. Check the current image.');
+  announceGraphic();
   $('current').textContent='Verified in Post Review · '+saved.digest;
  }catch(e){$('current').textContent=e.message}finally{staged=null;lock(false)}
 };

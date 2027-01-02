@@ -1,7 +1,8 @@
 import {failure,success} from "@/lib/api";
 import {ConnectorError} from "@/lib/connector";
 import {indexRead} from "@/lib/index-store";
-import {currentArt,saveArt} from "@/lib/graphic-store";
+import {mediaReceipt} from "@/lib/editorial";
+import {currentArt,saveArt,latestRevision} from "@/lib/graphic-store";
 
 export const dynamic="force-dynamic";
 export const maxDuration=60;
@@ -22,6 +23,7 @@ export async function POST(request:Request){
     const item=await indexRead(id);
     if(item.status!=="Approved"||item.updatedAt!==ver||item.finalPost!==text.replace(/\r\n?/g,"\n"))
       throw new ConnectorError("Copy changed. Refresh and check approval.",409,"STALE_DRAFT");
+    if(action==="revision")return success({revision:await latestRevision(item)});
     let art;
     if(action==="read"||action==="check"){
       art=await currentArt(item);
@@ -35,6 +37,8 @@ export async function POST(request:Request){
     }
     if(!art||action==="check")return success({digest:art?.digest??""});
     return new Response(new Uint8Array(art.bytes),{headers:{"Content-Type":"image/png","Cache-Control":"private, no-store",
+      "X-Graphic-Revision":String(art.revision),
+      "X-Graphic-Approval":art.approved?mediaReceipt(item,art.digest):"",
       "X-Graphic-Digest":art.digest,"X-Graphic-Alt":encodeURIComponent(art.alt),"X-Robots-Tag":"noindex, nofollow"}});
   }catch(e){return failure(e)}
 }

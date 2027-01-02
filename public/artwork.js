@@ -8,11 +8,16 @@ async function sharedGraphic(post,action='read',next=null,prior=''){
   const blob=await r.blob(),digest=await Studio.digest(blob);
   if(digest!==r.headers.get('x-graphic-digest'))throw Error('Image verification failed. Refresh the post.');
   const bitmap=await createImageBitmap(blob);bitmap.close();
-  return {blob,digest,alt:decodeURIComponent(r.headers.get('x-graphic-alt')||'')};
+  return {blob,digest,revision:Number(r.headers.get('x-graphic-revision')),receipt:r.headers.get('x-graphic-approval')||'',alt:decodeURIComponent(r.headers.get('x-graphic-alt')||'')};
  }
  const data=await r.json().catch(()=>null);
  if(!data?.success||!r.ok)throw Error(data?.error||'Refresh to reconnect to the review app.');
+ if(action==='revision')return data.data.revision;
  if(action==='check')return data.data.digest;
  if(action==='read'&&data.data.digest==='')return null;
  throw Error('Could not verify the current graphic.');
+}
+
+function announceGraphic(){
+ try{const channel=new BroadcastChannel('post-review-graphics');channel.postMessage('refresh');channel.close()}catch{}
 }
